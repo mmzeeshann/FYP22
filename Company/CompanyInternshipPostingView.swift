@@ -786,13 +786,17 @@ struct CompanyInternshipPostingView: View {
     // You can set these from outside if needed
     var companyId: Int = 1
     var jfId: Int? = 1          // optional to allow null
+    
+    // For editing mode
+    var internshipToEdit: CompanyInternship? = nil
+    var isEditMode: Bool { internshipToEdit != nil }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
 
-                    Text("Internship Posting")
+                    Text(isEditMode ? "Edit Internship" : "Internship Posting")
                         .font(.title2).bold()
                         .padding(.top)
 
@@ -803,12 +807,64 @@ struct CompanyInternshipPostingView: View {
                 }
                 .padding()
             }
-            .navigationTitle("Internship Posting")
+            .navigationTitle(isEditMode ? "Edit Internship" : "Internship Posting")
         }
-        .alert("Internship Posted Successfully!", isPresented: $showSuccessAlert) {
+        .onAppear {
+            if let internship = internshipToEdit {
+                loadInternshipData(intership: internship)
+            }
+        }
+        .alert(isEditMode ? "Internship Updated Successfully!" : "Internship Posted Successfully!", isPresented: $showSuccessAlert) {
             Button("OK") {
                 presentationMode.wrappedValue.dismiss()
             }
+        }
+    }
+    
+    // MARK: - Load Internship Data for Editing
+    private func loadInternshipData(intership: CompanyInternship) {
+        title = intership.jobintern_title
+        location = intership.job_location ?? ""
+        durationWeeks = intership.estimated_duration_weeks.map { String($0) } ?? ""
+        description = intership.job_description ?? ""
+        minCGPA = intership.min_cgpa.map { String($0) } ?? "2.5"
+        requiredSemester = intership.Required_Semester.map { String($0) } ?? ""
+        
+        // Parse deadline date
+        if let deadlineStr = intership.deadline {
+            let inputFormatter = DateFormatter()
+            inputFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
+            inputFormatter.locale = Locale(identifier: "en_US_POSIX")
+            
+            if let date = inputFormatter.date(from: deadlineStr) {
+                let outputFormatter = DateFormatter()
+                outputFormatter.dateFormat = "yyyy-MM-dd"
+                deadline = outputFormatter.string(from: date)
+            } else {
+                // Try alternative format
+                let altFormatter = DateFormatter()
+                altFormatter.dateFormat = "yyyy-MM-dd"
+                if altFormatter.date(from: deadlineStr) != nil {
+                    deadline = deadlineStr
+                }
+            }
+        }
+        
+        // Load skills
+        addedSkills = intership.Skills.map { skill in
+            SkillModel(
+                name: skill.skill_name,
+                count: skill.required_count ?? 0,
+                framework: skill.language_or_framework
+            )
+        }
+        
+        // Load courses
+        addedCourses = intership.CourseRequirements.map { course in
+            CourseModel(
+                name: course.Course_Desc ?? "",
+                grade: course.Required_Grade ?? ""
+            )
         }
     }
 
@@ -1040,7 +1096,12 @@ struct CompanyInternshipPostingView: View {
                     print(jsonString)
                 }
 
-                let success = try await APIService.shared.postInternship(dto)
+                let success: Bool
+                if isEditMode, let internshipId = internshipToEdit?.jobintern_id {
+                    success = try await APIService.shared.updateInternship(internshipId: internshipId, dto: dto)
+                } else {
+                    success = try await APIService.shared.postInternship(dto)
+                }
 
                 if success {
                     showSuccessAlert = true
@@ -1124,6 +1185,31 @@ class APIService {
         }
 
         print("✅ Internship post response:")
+        print(String(data: data, encoding: .utf8) ?? "")
+
+        return true
+    }
+    
+    func updateInternship(internshipId: Int, dto: PostInternshipDTO) async throws -> Bool {
+        guard let url = URL(string: "\(baseURL)/update-internship/\(internshipId)") else {
+            throw URLError(.badURL)
+        }
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "PUT"
+        request.addValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try JSONEncoder().encode(dto)
+
+        let (data, response) = try await URLSession.shared.data(for: request)
+
+        if let http = response as? HTTPURLResponse,
+           !(200...299).contains(http.statusCode) {
+            print("❌ Server Error:", http.statusCode)
+            print(String(data: data, encoding: .utf8) ?? "")
+            return false
+        }
+
+        print("✅ Internship update response:")
         print(String(data: data, encoding: .utf8) ?? "")
 
         return true

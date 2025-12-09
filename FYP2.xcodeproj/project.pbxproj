@@ -68,6 +68,15 @@
 		4365B2C52EE84FA6007B8480 /* CompanyInternees.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B42EE84FA6007B8480 /* CompanyInternees.swift */; };
 		4365B2C62EE84FA6007B8480 /* CompanyInternees.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B42EE84FA6007B8480 /* CompanyInternees.swift */; };
 		4365B2C72EE84FA6007B8480 /* CompanyInternees.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B42EE84FA6007B8480 /* CompanyInternees.swift */; };
+		4365B2E02EE84FA6007B8480 /* AttendanceManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B92EE84FA6007B8481 /* AttendanceManagementView.swift */; };
+		4365B2E12EE84FA6007B8480 /* AttendanceManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B92EE84FA6007B8481 /* AttendanceManagementView.swift */; };
+		4365B2E22EE84FA6007B8480 /* AttendanceManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B92EE84FA6007B8481 /* AttendanceManagementView.swift */; };
+		393337626166333861303037 /* StudentAttendanceDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 393337626166333861303038 /* StudentAttendanceDetailView.swift */; };
+		393337626166333861303039 /* StudentAttendanceDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 393337626166333861303038 /* StudentAttendanceDetailView.swift */; };
+		39333762616633386130303A /* StudentAttendanceDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 393337626166333861303038 /* StudentAttendanceDetailView.swift */; };
+		39333762616633386130303B /* InternshipCompletionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39333762616633386130303C /* InternshipCompletionView.swift */; };
+		39333762616633386130303D /* InternshipCompletionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39333762616633386130303C /* InternshipCompletionView.swift */; };
+		39333762616633386130303E /* InternshipCompletionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39333762616633386130303C /* InternshipCompletionView.swift */; };
 		4365B2C82EE84FA6007B8480 /* ViewSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B52EE84FA6007B8480 /* ViewSchedule.swift */; };
 		4365B2C92EE84FA6007B8480 /* ViewSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B52EE84FA6007B8480 /* ViewSchedule.swift */; };
 		4365B2CA2EE84FA6007B8480 /* ViewSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B52EE84FA6007B8480 /* ViewSchedule.swift */; };
@@ -89,6 +98,24 @@
 		4365B2DE2EE84FAC007B8480 /* StudentCompanyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2D72EE84FAC007B8480 /* StudentCompanyView.swift */; };
 		4365B2DF2EE84FAC007B8480 /* StudentCompanyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2D72EE84FAC007B8480 /* StudentCompanyView.swift */; };
 		4365B2E02EE84FAC007B8480 /* StudentCompanyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2D72EE84FAC007B8480 /* StudentCompanyView.swift */; };
+		4365B2E12EE84FAC007B8481 /* StudentNotificationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2E52EE84FAC007B8481 /* StudentNotificationsView.swift */; };
+		4365B2E22EE84FAC007B8481 /* StudentNotificationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2E52EE84FAC007B8481 /* StudentNotificationsView.swift */; };
+		4365B2E32EE84FAC007B8481 /* StudentNotificationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2E52EE84FAC007B8481 /* StudentNotificationsView.swift */; };
+		4365B2E62EE84FAC007B8482 /* StudentChangePasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2E72EE84FAC007B8482 /* StudentChangePasswordView.swift */; };
+		4365B2E82EE84FAC007B8482 /* StudentChangePasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2E72EE84FAC007B8482 /* StudentChangePasswordView.swift */; };
+		4365B2E92EE84FAC007B8482 /* StudentChangePasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2E72EE84FAC007B8482 /* StudentChangePasswordView.swift */; };
+		4365B2EA2EE84FAC007B8483 /* StudentProfileSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2EB2EE84FAC007B8483 /* StudentProfileSettingsView.swift */; };
+		4365B2EC2EE84FAC007B8483 /* StudentProfileSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2EB2EE84FAC007B8483 /* StudentProfileSettingsView.swift */; };
+		4365B2ED2EE84FAC007B8483 /* StudentProfileSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2EB2EE84FAC007B8483 /* StudentProfileSettingsView.swift */; };
+		4365B2F62EE84FAC007B8486 /* StudentFeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2F72EE84FAC007B8486 /* StudentFeedbackView.swift */; };
+		4365B2F82EE84FAC007B8486 /* StudentFeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2F72EE84FAC007B8486 /* StudentFeedbackView.swift */; };
+		4365B2F92EE84FAC007B8486 /* StudentFeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2F72EE84FAC007B8486 /* StudentFeedbackView.swift */; };
+		4365B2EE2EE84FAC007B8484 /* CompanyChangePasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2EF2EE84FAC007B8484 /* CompanyChangePasswordView.swift */; };
+		4365B2F02EE84FAC007B8484 /* CompanyChangePasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2EF2EE84FAC007B8484 /* CompanyChangePasswordView.swift */; };
+		4365B2F12EE84FAC007B8484 /* CompanyChangePasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2EF2EE84FAC007B8484 /* CompanyChangePasswordView.swift */; };
+		4365B2F22EE84FAC007B8485 /* CompanyProfileSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2F32EE84FAC007B8485 /* CompanyProfileSettingsView.swift */; };
+		4365B2F42EE84FAC007B8485 /* CompanyProfileSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2F32EE84FAC007B8485 /* CompanyProfileSettingsView.swift */; };
+		4365B2F52EE84FAC007B8485 /* CompanyProfileSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2F32EE84FAC007B8485 /* CompanyProfileSettingsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -135,6 +162,9 @@
 		4365B2B22EE84FA6007B8480 /* CompanyScheduledInterviews.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CompanyScheduledInterviews.swift; sourceTree = "<group>"; };
 		4365B2B32EE84FA6007B8480 /* CompanyInternshipPostingView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CompanyInternshipPostingView.swift; sourceTree = "<group>"; };
 		4365B2B42EE84FA6007B8480 /* CompanyInternees.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CompanyInternees.swift; sourceTree = "<group>"; };
+		4365B2B92EE84FA6007B8481 /* AttendanceManagementView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AttendanceManagementView.swift; sourceTree = "<group>"; };
+		393337626166333861303038 /* StudentAttendanceDetailView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StudentAttendanceDetailView.swift; sourceTree = "<group>"; };
+		39333762616633386130303C /* InternshipCompletionView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InternshipCompletionView.swift; sourceTree = "<group>"; };
 		4365B2B52EE84FA6007B8480 /* ViewSchedule.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ViewSchedule.swift; sourceTree = "<group>"; };
 		4365B2B62EE84FA6007B8480 /* CourseSelectionView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CourseSelectionView.swift; sourceTree = "<group>"; };
 		4365B2B72EE84FA6007B8480 /* CompanyApplicants.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CompanyApplicants.swift; sourceTree = "<group>"; };
@@ -142,6 +172,12 @@
 		4365B2D52EE84FAC007B8480 /* StudentHome.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StudentHome.swift; sourceTree = "<group>"; };
 		4365B2D62EE84FAC007B8480 /* SideMenuView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SideMenuView.swift; sourceTree = "<group>"; };
 		4365B2D72EE84FAC007B8480 /* StudentCompanyView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StudentCompanyView.swift; sourceTree = "<group>"; };
+		4365B2E52EE84FAC007B8481 /* StudentNotificationsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StudentNotificationsView.swift; sourceTree = "<group>"; };
+		4365B2E72EE84FAC007B8482 /* StudentChangePasswordView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StudentChangePasswordView.swift; sourceTree = "<group>"; };
+		4365B2EB2EE84FAC007B8483 /* StudentProfileSettingsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StudentProfileSettingsView.swift; sourceTree = "<group>"; };
+		4365B2F72EE84FAC007B8486 /* StudentFeedbackView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StudentFeedbackView.swift; sourceTree = "<group>"; };
+		4365B2EF2EE84FAC007B8484 /* CompanyChangePasswordView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CompanyChangePasswordView.swift; sourceTree = "<group>"; };
+		4365B2F32EE84FAC007B8485 /* CompanyProfileSettingsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CompanyProfileSettingsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -262,10 +298,15 @@
 				4365B2B22EE84FA6007B8480 /* CompanyScheduledInterviews.swift */,
 				4365B2B32EE84FA6007B8480 /* CompanyInternshipPostingView.swift */,
 				4365B2B42EE84FA6007B8480 /* CompanyInternees.swift */,
+				4365B2B92EE84FA6007B8481 /* AttendanceManagementView.swift */,
+				393337626166333861303038 /* StudentAttendanceDetailView.swift */,
+				39333762616633386130303C /* InternshipCompletionView.swift */,
 				4365B2B52EE84FA6007B8480 /* ViewSchedule.swift */,
 				4365B2B62EE84FA6007B8480 /* CourseSelectionView.swift */,
 				4365B2B72EE84FA6007B8480 /* CompanyApplicants.swift */,
 				4365B2B82EE84FA6007B8480 /* CompanyHome.swift */,
+				4365B2EF2EE84FAC007B8484 /* CompanyChangePasswordView.swift */,
+				4365B2F32EE84FAC007B8485 /* CompanyProfileSettingsView.swift */,
 			);
 			path = Company;
 			sourceTree = "<group>";
@@ -274,8 +315,13 @@
 			isa = PBXGroup;
 			children = (
 				4365B2D52EE84FAC007B8480 /* StudentHome.swift */,
+				4365B2F72EE84FAC007B8486 /* StudentFeedbackView.swift */,
 				4365B2D62EE84FAC007B8480 /* SideMenuView.swift */,
 				4365B2D72EE84FAC007B8480 /* StudentCompanyView.swift */,
+				4365B2E52EE84FAC007B8481 /* StudentNotificationsView.swift */,
+				4365B2E72EE84FAC007B8482 /* StudentChangePasswordView.swift */,
+				4365B2EB2EE84FAC007B8483 /* StudentProfileSettingsView.swift */,
+				4365B2F72EE84FAC007B8486 /* StudentFeedbackView.swift */,
 			);
 			path = Student;
 			sourceTree = "<group>";
@@ -419,6 +465,10 @@
 				4365B2A92EE84F9E007B8480 /* ApproveRequest.swift in Sources */,
 				4365B2912EE84F9E007B8480 /* ADHome.swift in Sources */,
 				4365B24C2EE84E98007B8480 /* ContentView.swift in Sources */,
+				4365B2E12EE84FAC007B8481 /* StudentNotificationsView.swift in Sources */,
+				4365B2E62EE84FAC007B8482 /* StudentChangePasswordView.swift in Sources */,
+				4365B2EA2EE84FAC007B8483 /* StudentProfileSettingsView.swift in Sources */,
+				4365B2F62EE84FAC007B8486 /* StudentFeedbackView.swift in Sources */,
 				4365B2CE2EE84FA6007B8480 /* CompanyApplicants.swift in Sources */,
 				4365B24A2EE84E98007B8480 /* FYP2App.swift in Sources */,
 				4365B2BC2EE84FA6007B8480 /* Model.swift in Sources */,
@@ -432,11 +482,16 @@
 				4365B2AC2EE84F9E007B8480 /* ADInternshipModel.swift in Sources */,
 				4365B2A02EE84F9E007B8480 /* InternshipDetailView.swift in Sources */,
 				4365B2D12EE84FA6007B8480 /* CompanyHome.swift in Sources */,
+				4365B2EE2EE84FAC007B8484 /* CompanyChangePasswordView.swift in Sources */,
+				4365B2F22EE84FAC007B8485 /* CompanyProfileSettingsView.swift in Sources */,
 				4365B2B92EE84FA6007B8480 /* GradeSelectionSheet.swift in Sources */,
 				4365B2A32EE84F9E007B8480 /* ADCompanyView.swift in Sources */,
 				4365B2A62EE84F9E007B8480 /* ApprovedInternshipsView.swift in Sources */,
 				4365B2C82EE84FA6007B8480 /* ViewSchedule.swift in Sources */,
 				4365B2C52EE84FA6007B8480 /* CompanyInternees.swift in Sources */,
+				4365B2E02EE84FA6007B8480 /* AttendanceManagementView.swift in Sources */,
+				393337626166333861303037 /* StudentAttendanceDetailView.swift in Sources */,
+				39333762616633386130303B /* InternshipCompletionView.swift in Sources */,
 				4365B2BF2EE84FA6007B8480 /* CompanyScheduledInterviews.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -448,12 +503,19 @@
 				4365B2C92EE84FA6007B8480 /* ViewSchedule.swift in Sources */,
 				4365B29B2EE84F9E007B8480 /* ADStudentsView.swift in Sources */,
 				4365B2C62EE84FA6007B8480 /* CompanyInternees.swift in Sources */,
+				4365B2E12EE84FA6007B8480 /* AttendanceManagementView.swift in Sources */,
+				393337626166333861303039 /* StudentAttendanceDetailView.swift in Sources */,
+				39333762616633386130303D /* InternshipCompletionView.swift in Sources */,
 				4365B27B2EE84F77007B8480 /* AdminHome.swift in Sources */,
 				4365B2AA2EE84F9E007B8480 /* ApproveRequest.swift in Sources */,
 				4365B2DF2EE84FAC007B8480 /* StudentCompanyView.swift in Sources */,
 				4365B2762EE84F67007B8480 /* AppRoute.swift in Sources */,
 				4365B2CF2EE84FA6007B8480 /* CompanyApplicants.swift in Sources */,
 				4365B2812EE84F81007B8480 /* Login.swift in Sources */,
+				4365B2E22EE84FAC007B8481 /* StudentNotificationsView.swift in Sources */,
+				4365B2E82EE84FAC007B8482 /* StudentChangePasswordView.swift in Sources */,
+				4365B2EC2EE84FAC007B8483 /* StudentProfileSettingsView.swift in Sources */,
+				4365B2F82EE84FAC007B8486 /* StudentFeedbackView.swift in Sources */,
 				4365B2BA2EE84FA6007B8480 /* GradeSelectionSheet.swift in Sources */,
 				4365B2982EE84F9E007B8480 /* PendingInternshipsViewModel.swift in Sources */,
 				4365B2842EE84F81007B8480 /* SignUp.swift in Sources */,
@@ -467,6 +529,8 @@
 				4365B2A72EE84F9E007B8480 /* ApprovedInternshipsView.swift in Sources */,
 				4365B2CC2EE84FA6007B8480 /* CourseSelectionView.swift in Sources */,
 				4365B2D22EE84FA6007B8480 /* CompanyHome.swift in Sources */,
+				4365B2F02EE84FAC007B8484 /* CompanyChangePasswordView.swift in Sources */,
+				4365B2F42EE84FAC007B8485 /* CompanyProfileSettingsView.swift in Sources */,
 				4365B2C32EE84FA6007B8480 /* CompanyInternshipPostingView.swift in Sources */,
 				4365B2922EE84F9E007B8480 /* ADHome.swift in Sources */,
 				4365B2D92EE84FAC007B8480 /* StudentHome.swift in Sources */,
@@ -493,16 +557,25 @@
 				4365B2C42EE84FA6007B8480 /* CompanyInternshipPostingView.swift in Sources */,
 				4365B2CD2EE84FA6007B8480 /* CourseSelectionView.swift in Sources */,
 				4365B2DD2EE84FAC007B8480 /* SideMenuView.swift in Sources */,
+				4365B2E32EE84FAC007B8481 /* StudentNotificationsView.swift in Sources */,
+				4365B2E92EE84FAC007B8482 /* StudentChangePasswordView.swift in Sources */,
+				4365B2ED2EE84FAC007B8483 /* StudentProfileSettingsView.swift in Sources */,
+				4365B2F92EE84FAC007B8486 /* StudentFeedbackView.swift in Sources */,
 				4365B2962EE84F9E007B8480 /* PendingInternshipsView.swift in Sources */,
 				4365B2772EE84F67007B8480 /* AppRoute.swift in Sources */,
 				4365B2AE2EE84F9E007B8480 /* ADInternshipModel.swift in Sources */,
 				4365B2A22EE84F9E007B8480 /* InternshipDetailView.swift in Sources */,
 				4365B2D32EE84FA6007B8480 /* CompanyHome.swift in Sources */,
+				4365B2F12EE84FAC007B8484 /* CompanyChangePasswordView.swift in Sources */,
+				4365B2F52EE84FAC007B8485 /* CompanyProfileSettingsView.swift in Sources */,
 				4365B2BB2EE84FA6007B8480 /* GradeSelectionSheet.swift in Sources */,
 				4365B2A52EE84F9E007B8480 /* ADCompanyView.swift in Sources */,
 				4365B2A82EE84F9E007B8480 /* ApprovedInternshipsView.swift in Sources */,
 				4365B2CA2EE84FA6007B8480 /* ViewSchedule.swift in Sources */,
 				4365B2C72EE84FA6007B8480 /* CompanyInternees.swift in Sources */,
+				4365B2E22EE84FA6007B8480 /* AttendanceManagementView.swift in Sources */,
+				39333762616633386130303A /* StudentAttendanceDetailView.swift in Sources */,
+				39333762616633386130303E /* InternshipCompletionView.swift in Sources */,
 				4365B2C12EE84FA6007B8480 /* CompanyScheduledInterviews.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

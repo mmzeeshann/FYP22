@@ -379,10 +379,18 @@ import SwiftUI
 struct Company: Identifiable, Codable {
     let id: Int
     let name: String
+    let email: String?
+    let address: String?
+    let focalPerson: String?
+    let logo: String?
     
     enum CodingKeys: String, CodingKey {
         case id = "c_id"
         case name = "c_name"
+        case email = "c_email"
+        case address = "c_address"
+        case focalPerson = "c_focalperson"
+        case logo = "c_logo"
     }
 }
 
@@ -429,6 +437,25 @@ struct JoinedStudentsAPIResponse: Codable {
     let data: [JoinedStudent]
 }
 
+// MARK: - Company Feedback Models
+struct CompanyFeedbackItem: Identifiable {
+    var id: String { regNo + jobTitle }
+    
+    let studentName: String
+    let regNo: String
+    let jobTitle: String
+    let internshipStatus: String?
+    let score: Int
+    let question1Answer: String?
+    let question1Comment: String?
+    let question2Answer: String?
+    let question2Comment: String?
+    let question3Answer: String?
+    let question3Comment: String?
+    let overallFeedback: String?
+    let feedbackDate: String?
+}
+
 // MARK: - Main Company View
 struct ADCompanyView: View {
     let apiBase: String
@@ -445,9 +472,11 @@ struct ADCompanyView: View {
     @State private var isLoadingJoinedStudents = false
     @State private var joinedStudentsError: String?
     
+    
     var body: some View {
         VStack(spacing: 0) {
-            // Action buttons
+            // Action buttons - Commented out to match student side
+            /*
             HStack(spacing: 16) {
                 Button(action: fetchCompanies) {
                     HStack(spacing: 8) {
@@ -482,6 +511,7 @@ struct ADCompanyView: View {
             .padding(.horizontal, 16)
             .padding(.top, 24)
             .padding(.bottom, 16)
+            */
             
             if isLoading {
                 Spacer()
@@ -523,14 +553,19 @@ struct ADCompanyView: View {
     
     private var companiesList: some View {
         ScrollView {
-            LazyVStack(spacing: 12) {
+            LazyVStack(spacing: 16) {
                 ForEach(companies) { company in
-                    CompanyCard(company: company, onViewStudents: {
-                        fetchJoinedStudents(for: company)
-                    })
+                    CompanyCard(
+                        company: company,
+                        onViewStudents: {
+                            fetchJoinedStudents(for: company)
+                        },
+                        apiBase: apiBase
+                    )
                 }
             }
             .padding(.horizontal, 16)
+            .padding(.top, 12)
             .padding(.bottom, 20)
         }
     }
@@ -681,61 +716,121 @@ struct ADCompanyView: View {
 struct CompanyCard: View {
     let company: Company
     let onViewStudents: () -> Void
+    let apiBase: String
+    var hasFeedback: Bool = false // Whether company has received any feedback
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            // Company Info
-            HStack(spacing: 16) {
-                ZStack {
-                    Circle()
-                        .fill(Color.blue.opacity(0.1))
-                        .frame(width: 50, height: 50)
-                    
-                    Image(systemName: "building.2")
-                        .font(.system(size: 22))
-                        .foregroundColor(.blue)
-                }
-                
-                VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 8) {
+                    // Company Name
                     Text(company.name)
                         .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(.black)
+                        .foregroundColor(.blue)
                     
-                    Text("ID: \(company.id)")
-                        .font(.system(size: 13))
-                        .foregroundColor(.gray)
+                    // Star Rating (always visible)
+                    StarRatingView(hasSubmitted: hasFeedback)
+                    
+                    // Details Section
+                    VStack(alignment: .leading, spacing: 6) {
+                        // Email
+                        if let email = company.email, !email.isEmpty {
+                            HStack(spacing: 6) {
+                                Image(systemName: "envelope.fill")
+                                    .font(.system(size: 12))
+                                    .foregroundColor(.gray)
+                                Text(email)
+                                    .font(.system(size: 12))
+                                    .foregroundColor(.primary)
+                            }
+                        }
+                        
+                        // Location
+                        if let address = company.address, !address.isEmpty {
+                            HStack(spacing: 6) {
+                                Image(systemName: "building.fill")
+                                    .font(.system(size: 12))
+                                    .foregroundColor(.gray)
+                                Text(address)
+                                    .font(.system(size: 12))
+                                    .foregroundColor(.primary)
+                            }
+                        }
+                        
+                        // Focal Person
+                        HStack(spacing: 6) {
+                            Image(systemName: "person.fill")
+                                .font(.system(size: 12))
+                                .foregroundColor(.gray)
+                            Text(company.focalPerson?.isEmpty == false ? company.focalPerson! : "N/A")
+                                .font(.system(size: 12))
+                                .foregroundColor(.primary)
+                        }
+                    }
                 }
                 
                 Spacer()
                 
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 14))
-                    .foregroundColor(.gray)
-            }
-            .padding(16)
-            
-            Divider()
-                .padding(.horizontal, 16)
-            
-            // View Students Button
-            Button(action: onViewStudents) {
-                HStack {
-                    Image(systemName: "person.3.fill")
-                        .font(.system(size: 14))
-                    
-                    Text("View Students")
-                        .font(.system(size: 14, weight: .medium))
-                    
-                    Spacer()
+                // Company Logo on the right
+                if let logoPath = company.logo, !logoPath.isEmpty,
+                   let url = URL(string: apiBase + logoPath) {
+                    AsyncImage(url: url) { phase in
+                        switch phase {
+                        case .empty:
+                            ProgressView()
+                                .frame(width: 60, height: 60)
+                        case .success(let image):
+                            image
+                                .resizable()
+                                .scaledToFill()
+                                .frame(width: 60, height: 60)
+                                .clipShape(RoundedRectangle(cornerRadius: 8))
+                        case .failure:
+                            defaultLogo(company.name)
+                        @unknown default:
+                            defaultLogo(company.name)
+                        }
+                    }
+                } else {
+                    defaultLogo(company.name)
                 }
-                .foregroundColor(.green)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 12)
+            }
+            
+            // Action Button
+            Button(action: onViewStudents) {
+                Text("View Students")
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundColor(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 10)
+                    .background(Color.green)
+                    .cornerRadius(8)
             }
         }
+        .padding(16)
         .background(Color.white)
         .cornerRadius(12)
-        .shadow(color: Color.black.opacity(0.05), radius: 3, y: 1)
+        .shadow(color: Color.black.opacity(0.05), radius: 4, y: 2)
+    }
+    
+    private func defaultLogo(_ companyName: String) -> some View {
+        RoundedRectangle(cornerRadius: 8)
+            .fill(logoColor(for: companyName))
+            .frame(width: 60, height: 60)
+            .overlay(
+                Text(companyName.prefix(4).uppercased())
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundColor(.white)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.center)
+            )
+    }
+    
+    private func logoColor(for companyName: String) -> Color {
+        let colors: [Color] = [.blue, .green, .orange, .purple, .red, .indigo, .mint, .pink]
+        let hash = companyName.hash
+        let index = abs(hash) % colors.count
+        return colors[index]
     }
 }
 
@@ -1046,6 +1141,292 @@ struct CompaniesListView: View {
             }
             .background(Color(white: 0.97).ignoresSafeArea())
         }
+    }
+}
+
+// MARK: - Company Feedback View
+struct CompanyFeedbackView: View {
+    let company: Company
+    let apiBase: String
+    let feedback: [CompanyFeedbackItem]
+    let isLoading: Bool
+    let error: String?
+    let onAppear: () -> Void
+    
+    @Environment(\.dismiss) private var dismiss
+    
+    var body: some View {
+        NavigationView {
+            ZStack {
+                if isLoading {
+                    ProgressView("Loading feedback...")
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else if let error = error {
+                    VStack(spacing: 16) {
+                        Image(systemName: "exclamationmark.triangle")
+                            .font(.system(size: 50))
+                            .foregroundColor(.orange)
+                        Text(error)
+                            .font(.system(size: 16, weight: .medium))
+                            .foregroundColor(.red)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 20)
+                        
+                        Button("Close") {
+                            dismiss()
+                        }
+                        .padding(.horizontal, 30)
+                        .padding(.vertical, 10)
+                        .background(Color.blue)
+                        .foregroundColor(.white)
+                        .cornerRadius(8)
+                    }
+                    .padding()
+                } else if feedback.isEmpty {
+                    VStack(spacing: 16) {
+                        Image(systemName: "star")
+                            .font(.system(size: 50))
+                            .foregroundColor(.gray)
+                        Text("No Feedback Yet")
+                            .font(.system(size: 18, weight: .semibold))
+                        Text("No students have submitted feedback for this company yet.")
+                            .font(.system(size: 14))
+                            .foregroundColor(.gray)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 40)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else {
+                    feedbackList
+                }
+            }
+            .navigationTitle("Company Feedback")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button {
+                        dismiss()
+                    } label: {
+                        HStack {
+                            Image(systemName: "chevron.left")
+                            Text("Back")
+                        }
+                        .foregroundColor(.blue)
+                    }
+                }
+            }
+            .onAppear {
+                onAppear()
+            }
+        }
+    }
+    
+    private var feedbackList: some View {
+        ScrollView {
+            LazyVStack(spacing: 16) {
+                // Summary Card
+                summaryCard
+                
+                // Feedback Items
+                ForEach(feedback) { item in
+                    feedbackCard(item)
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 12)
+            .padding(.bottom, 20)
+        }
+    }
+    
+    private var summaryCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Feedback Summary")
+                .font(.system(size: 18, weight: .bold))
+                .foregroundColor(.primary)
+            
+            HStack(spacing: 20) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("\(feedback.count)")
+                        .font(.system(size: 24, weight: .bold))
+                        .foregroundColor(.blue)
+                    Text("Total Feedback")
+                        .font(.system(size: 12))
+                        .foregroundColor(.gray)
+                }
+                
+                VStack(alignment: .leading, spacing: 4) {
+                    let avgScore = feedback.isEmpty ? 0.0 : Double(feedback.reduce(0) { $0 + $1.score }) / Double(feedback.count)
+                    Text(String(format: "%.1f", avgScore))
+                        .font(.system(size: 24, weight: .bold))
+                        .foregroundColor(.green)
+                    Text("Avg Score")
+                        .font(.system(size: 12))
+                        .foregroundColor(.gray)
+                }
+            }
+        }
+        .padding(16)
+        .background(Color.white)
+        .cornerRadius(12)
+        .shadow(color: Color.black.opacity(0.05), radius: 4, y: 2)
+    }
+    
+    private func feedbackCard(_ item: CompanyFeedbackItem) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            // Header
+            HStack {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(item.studentName)
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundColor(.primary)
+                    
+                    Text(item.regNo)
+                        .font(.system(size: 13))
+                        .foregroundColor(.blue)
+                    
+                    Text(item.jobTitle)
+                        .font(.system(size: 13))
+                        .foregroundColor(.gray)
+                }
+                
+                Spacer()
+                
+                // Score Badge
+                VStack(spacing: 4) {
+                    Text("\(item.score)/3")
+                        .font(.system(size: 18, weight: .bold))
+                        .foregroundColor(scoreColor(item.score))
+                    Text("Score")
+                        .font(.system(size: 10))
+                        .foregroundColor(.gray)
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .background(scoreColor(item.score).opacity(0.1))
+                .cornerRadius(8)
+            }
+            
+            Divider()
+            
+            // Questions
+            VStack(alignment: .leading, spacing: 10) {
+                feedbackQuestionRow(
+                    number: 1,
+                    answer: item.question1Answer,
+                    comment: item.question1Comment
+                )
+                
+                feedbackQuestionRow(
+                    number: 2,
+                    answer: item.question2Answer,
+                    comment: item.question2Comment
+                )
+                
+                feedbackQuestionRow(
+                    number: 3,
+                    answer: item.question3Answer,
+                    comment: item.question3Comment
+                )
+            }
+            
+            // Overall Feedback
+            if let overall = item.overallFeedback, !overall.isEmpty {
+                Divider()
+                
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Overall Feedback")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundColor(.primary)
+                    Text(overall)
+                        .font(.system(size: 13))
+                        .foregroundColor(.gray)
+                }
+            }
+            
+            // Footer
+            HStack {
+                if let status = item.internshipStatus {
+                    Text("Status: \(status)")
+                        .font(.system(size: 11))
+                        .foregroundColor(.gray)
+                }
+                
+                Spacer()
+                
+                if let date = item.feedbackDate {
+                    Text(formatDate(date))
+                        .font(.system(size: 11))
+                        .foregroundColor(.gray)
+                }
+            }
+        }
+        .padding(16)
+        .background(Color.white)
+        .cornerRadius(12)
+        .shadow(color: Color.black.opacity(0.05), radius: 4, y: 2)
+    }
+    
+    private func feedbackQuestionRow(number: Int, answer: String?, comment: String?) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 8) {
+                Text("Q\(number):")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundColor(.primary)
+                
+                if let answer = answer {
+                    HStack(spacing: 4) {
+                        Image(systemName: answer == "Yes" ? "checkmark.circle.fill" : "xmark.circle.fill")
+                            .font(.system(size: 12))
+                            .foregroundColor(answer == "Yes" ? .green : .red)
+                        Text(answer)
+                            .font(.system(size: 12))
+                            .foregroundColor(.primary)
+                    }
+                }
+            }
+            
+            if let comment = comment, !comment.isEmpty {
+                Text(comment)
+                    .font(.system(size: 11))
+                    .foregroundColor(.gray)
+                    .padding(.leading, 20)
+            }
+        }
+    }
+    
+    private func scoreColor(_ score: Int) -> Color {
+        switch score {
+        case 3:
+            return .green
+        case 2:
+            return .orange
+        case 1:
+            return .red
+        default:
+            return .gray
+        }
+    }
+    
+    private func formatDate(_ dateString: String) -> String {
+        let inputFormatter = DateFormatter()
+        inputFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
+        inputFormatter.locale = Locale(identifier: "en_US_POSIX")
+        
+        let outputFormatter = DateFormatter()
+        outputFormatter.dateFormat = "MMM d, yyyy"
+        
+        if let date = inputFormatter.date(from: dateString) {
+            return outputFormatter.string(from: date)
+        }
+        
+        // Try alternative format
+        let altFormatter = DateFormatter()
+        altFormatter.dateFormat = "yyyy-MM-dd"
+        if let date = altFormatter.date(from: dateString) {
+            return outputFormatter.string(from: date)
+        }
+        
+        return dateString
     }
 }
 

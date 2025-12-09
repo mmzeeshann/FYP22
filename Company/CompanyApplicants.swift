@@ -1372,6 +1372,7 @@ import SwiftUI
 
 struct ApplicantsResponse: Codable {
     let message: String?
+    let app_id: Int? // Application ID
     let Reg_No: String?
     let FullName: String?
     let s_email: String?
@@ -1385,12 +1386,21 @@ struct ApplicantsResponse: Codable {
     let Semester_no: String?
     let apply_date: String?
     let CGPA: String?
+    let StartSemester: String?
+    let CurrentSemester: String?
+    let SemesterNumber: Int?
+}
+
+struct StudentSemesterInfo: Codable {
+    let StartSemester: String?
+    let CurrentSemester: String?
+    let SemesterNumber: Int?
 }
 
 struct StudentPortfolioResponse: Codable {
-    let Reg_No: String
-    let FullName: String
-    let s_email: String
+    let Reg_No: String?
+    let FullName: String?
+    let s_email: String?
     let Sex: String?
     let DOMICILE: String?
     let Degree_Received: String?
@@ -1399,43 +1409,30 @@ struct StudentPortfolioResponse: Codable {
     let Sess: String?
     let Semester_no: String?
     let s_profilepic: String?
-    let CGPA: String?
+    let CGPA: Double?
+    let SemesterInfo: StudentSemesterInfo?
     let Projects: [StudentProject]?
     let Skills: [StudentSkill]?
     let Technologies: [StudentTechnology]?
 }
 
 struct StudentProject: Codable, Identifiable {
-    var id = UUID()
-    
+    let id: Int?
     let p_title: String?
     let p_description: String?
-    
-    private enum CodingKeys: String, CodingKey {
-        case p_title, p_description
-    }
 }
 
 struct StudentSkill: Codable, Identifiable {
-    var id = UUID()
-    
+    let id: Int?
     let skill_name: String?
     let skill_level: String?
-    
-    private enum CodingKeys: String, CodingKey {
-        case skill_name, skill_level
-    }
 }
 
 struct StudentTechnology: Codable, Identifiable {
-    var id = UUID()
-    
+    let id: Int?
+    let tech_id: Int?
     let tech_name: String?
     let tech_level: String?
-    
-    private enum CodingKeys: String, CodingKey {
-        case tech_name, tech_level
-    }
 }
 
 struct InterviewRequest: Codable {
@@ -1455,6 +1452,12 @@ struct BulkInterviewRequest: Codable {
     let Venue: String
     let ShortlistCount: Int?
     let IntervalMinutes: Int?
+}
+
+struct SectionGroup: Identifiable {
+    let id: String
+    let sectionName: String
+    var applicants: [ApplicantsResponse]
 }
 
 // MARK: - Helper Functions
@@ -1480,6 +1483,7 @@ struct CompanyApplicants: View {
     @State private var errorMessage: String?
     @State private var successMessage: String?
     @State private var applicants: [ApplicantsResponse] = []
+    @State private var sectionGroups: [SectionGroup] = []
     @State private var searchText = ""
     @State private var selectedSort = "CGPA"
     @State private var selectedFilter = "All"
@@ -1801,19 +1805,80 @@ struct CompanyApplicants: View {
         .cornerRadius(8)
     }
     
+    // MARK: - Group Applicants by Section
+    
+    private func groupApplicantsBySection(_ applicants: [ApplicantsResponse]) {
+        let grouped = Dictionary(grouping: applicants) { applicant in
+            applicant.Section ?? "Unknown Section"
+        }
+        
+        sectionGroups = grouped.map { key, value in
+            SectionGroup(id: key, sectionName: key, applicants: value)
+        }.sorted { $0.sectionName < $1.sectionName }
+    }
+    
     // MARK: - Applicants List View
     
     private var applicantsListView: some View {
         ScrollView {
-            LazyVStack(spacing: 12) {
-                ForEach(filteredApplicants.indices, id: \.self) { index in
-                    let applicant = filteredApplicants[index]
-                    applicantCard(applicant, index: index + 1)
+            LazyVStack(spacing: 16) {
+                ForEach(filteredSectionGroups) { group in
+                    sectionGroupCard(group)
                         .padding(.horizontal, 16)
                 }
             }
             .padding(.vertical, 16)
         }
+    }
+    
+    private func sectionGroupCard(_ group: SectionGroup) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            // Section Header
+            HStack {
+                Text(group.sectionName)
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundColor(.primary)
+                
+                Spacer()
+                
+                Text("\(group.applicants.count) applicant\(group.applicants.count == 1 ? "" : "s")")
+                    .font(.system(size: 13, weight: .medium))
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(Color.blue.opacity(0.1))
+                    .foregroundColor(.blue)
+                    .cornerRadius(12)
+            }
+            .padding(.bottom, 4)
+            
+            // Applicants in this section
+            ForEach(group.applicants.indices, id: \.self) { index in
+                let applicant = group.applicants[index]
+                applicantCard(applicant, index: index + 1)
+                    .padding(.vertical, 4)
+            }
+        }
+        .padding(16)
+        .background(Color.white)
+        .cornerRadius(12)
+        .shadow(color: Color.black.opacity(0.05), radius: 4, y: 2)
+    }
+    
+    private var filteredSectionGroups: [SectionGroup] {
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        
+        if query.isEmpty {
+            return sectionGroups
+        }
+        
+        return sectionGroups.map { group in
+            let filtered = group.applicants.filter { applicant in
+                (applicant.FullName ?? "").lowercased().contains(query) ||
+                (applicant.Reg_No ?? "").lowercased().contains(query) ||
+                (applicant.s_email ?? "").lowercased().contains(query)
+            }
+            return SectionGroup(id: group.id, sectionName: group.sectionName, applicants: filtered)
+        }.filter { !$0.applicants.isEmpty }
     }
     
     private func applicantCard(_ applicant: ApplicantsResponse, index: Int) -> some View {
@@ -2163,10 +2228,10 @@ struct CompanyApplicants: View {
                                 placeholderImage
                             }
                             
-                            Text(portfolio.FullName)
+                            Text(portfolio.FullName ?? "N/A")
                                 .font(.system(size: 20, weight: .bold))
                             
-                            Text(portfolio.Reg_No)
+                            Text(portfolio.Reg_No ?? "N/A")
                                 .font(.system(size: 14))
                                 .foregroundColor(.gray)
                         }
@@ -2183,7 +2248,7 @@ struct CompanyApplicants: View {
                                 infoRow(title: "Year", value: cleanedYear)
                                 infoRow(title: "Session", value: portfolio.Sess)
                                 infoRow(title: "Semester", value: portfolio.Semester_no)
-                                infoRow(title: "CGPA", value: portfolio.CGPA, isHighlighted: true)
+                                infoRow(title: "CGPA", value: portfolio.CGPA != nil ? String(format: "%.2f", portfolio.CGPA!) : nil, isHighlighted: true)
                             }
                         }
                         
@@ -2268,7 +2333,7 @@ struct CompanyApplicants: View {
             Circle()
                 .fill(Color.blue.opacity(0.2))
                 .overlay(
-                    Text(getInitialsFromName(portfolio.FullName))
+                    Text(getInitialsFromName(portfolio.FullName ?? "N/A"))
                         .font(.system(size: 24, weight: .bold))
                         .foregroundColor(.blue)
                 )
@@ -2424,6 +2489,7 @@ struct CompanyApplicants: View {
                 if httpResponse.statusCode == 404 || httpResponse.statusCode == 204 {
                     print("No applicants found (status: \(httpResponse.statusCode))")
                     applicants = []
+                    sectionGroups = []
                     return  // Don't set error message for empty states
                 }
                 
@@ -2434,6 +2500,7 @@ struct CompanyApplicants: View {
                         // Check if this is a "no applicants" type error
                         if isNoApplicantsError(message) {
                             applicants = []
+                            sectionGroups = []
                             return
                         }
                         errorMessage = "Server error: \(httpResponse.statusCode) - \(message)"
@@ -2448,6 +2515,7 @@ struct CompanyApplicants: View {
             if data.isEmpty {
                 print("Empty response received - no applicants")
                 applicants = []
+                sectionGroups = []
                 return  // No error message for empty response
             }
             
@@ -2490,12 +2558,14 @@ struct CompanyApplicants: View {
                 print("Response is an array of \(array.count) items")
                 if array.isEmpty {
                     applicants = []
+                    sectionGroups = []
                     return
                 }
                 let decoder = JSONDecoder()
                 do {
                     let applicantsArray = try decoder.decode([ApplicantsResponse].self, from: data)
                     applicants = applicantsArray
+                    groupApplicantsBySection(applicantsArray)
                     print("Successfully decoded \(applicantsArray.count) applicants")
                 } catch {
                     print("Array decode error: \(error)")
@@ -2519,6 +2589,7 @@ struct CompanyApplicants: View {
                         print("Found data array with \(dataArray.count) items")
                         if dataArray.isEmpty {
                             applicants = []
+                            sectionGroups = []
                             return
                         }
                         let decoder = JSONDecoder()
@@ -2526,6 +2597,7 @@ struct CompanyApplicants: View {
                             let jsonData = try JSONSerialization.data(withJSONObject: dataArray)
                             let applicantsArray = try decoder.decode([ApplicantsResponse].self, from: jsonData)
                             applicants = applicantsArray
+                            groupApplicantsBySection(applicantsArray)
                             print("Successfully decoded \(applicantsArray.count) applicants from data array")
                         } catch {
                             print("Data array decode error: \(error)")
@@ -2535,6 +2607,7 @@ struct CompanyApplicants: View {
                         print("Found applicants array with \(applicantsArray.count) items")
                         if applicantsArray.isEmpty {
                             applicants = []
+                            sectionGroups = []
                             return
                         }
                         let decoder = JSONDecoder()
@@ -2542,6 +2615,7 @@ struct CompanyApplicants: View {
                             let jsonData = try JSONSerialization.data(withJSONObject: applicantsArray)
                             let decodedApplicants = try decoder.decode([ApplicantsResponse].self, from: jsonData)
                             applicants = decodedApplicants
+                            groupApplicantsBySection(decodedApplicants)
                             print("Successfully decoded \(decodedApplicants.count) applicants")
                         } catch {
                             print("Applicants array decode error: \(error)")
@@ -2551,6 +2625,7 @@ struct CompanyApplicants: View {
                         // Check if dictionary is empty or indicates no data
                         if dict.isEmpty || (dict.count == 1 && dict["message"] != nil) {
                             applicants = []
+                            sectionGroups = []
                             return
                         }
                         // Some other message
@@ -2568,6 +2643,7 @@ struct CompanyApplicants: View {
                         let jsonData = try JSONSerialization.data(withJSONObject: dataArray)
                         let applicantsArray = try decoder.decode([ApplicantsResponse].self, from: jsonData)
                         applicants = applicantsArray
+                        groupApplicantsBySection(applicantsArray)
                         print("Successfully decoded \(applicantsArray.count) applicants")
                     } catch {
                         print("Data decode error: \(error)")
@@ -2584,12 +2660,14 @@ struct CompanyApplicants: View {
                         let jsonData = try JSONSerialization.data(withJSONObject: dict)
                         let singleApplicant = try decoder.decode(ApplicantsResponse.self, from: jsonData)
                         applicants = [singleApplicant]
+                        groupApplicantsBySection([singleApplicant])
                         print("Successfully decoded single applicant")
                     } catch {
                         print("Single applicant decode error: \(error)")
                         // If it's not a single applicant, check if it's an empty response
                         if dict.count == 0 {
                             applicants = []
+                            sectionGroups = []
                             return
                         }
                         errorMessage = "Unexpected response format from server"

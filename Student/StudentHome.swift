@@ -2,6 +2,174 @@
 
 import SwiftUI
 
+// MARK: - Student Side Menu View
+
+struct StudentSideMenuView: View {
+    @Binding var showMenu: Bool
+    let email: String?
+    let regNo: String
+    let onChangePassword: () -> Void
+    let onProfileSettings: () -> Void
+    let onLogout: () -> Void
+    
+    var body: some View {
+        ZStack {
+            // Background overlay
+            Color.black.opacity(0.3)
+                .ignoresSafeArea()
+                .onTapGesture {
+                    withAnimation(.easeInOut(duration: 0.3)) {
+                        showMenu = false
+                    }
+                }
+            
+            // Side Menu
+            HStack(spacing: 0) {
+                // Menu Content
+                VStack(spacing: 0) {
+                    // Header Section with Role and Email
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Student")
+                            .font(.system(size: 24, weight: .bold))
+                            .foregroundColor(.white)
+                        
+                        Text(email ?? "student@example.com")
+                            .font(.system(size: 14, weight: .medium))
+                            .foregroundColor(.white.opacity(0.9))
+                        
+                        Text("Reg: \(regNo)")
+                            .font(.system(size: 12, weight: .regular))
+                            .foregroundColor(.white.opacity(0.8))
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 30)
+                    .padding(.top, 50) // Account for status bar
+                    .background(
+                        LinearGradient(
+                            gradient: Gradient(colors: [Color(red: 0.0, green: 0.7, blue: 0.7), Color(red: 0.0, green: 0.6, blue: 0.6)]),
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    
+                    // Actions Section
+                    VStack(alignment: .leading, spacing: 0) {
+                        // Actions Header
+                        Text("ACTIONS")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundColor(.gray.opacity(0.6))
+                            .tracking(1)
+                            .padding(.horizontal, 20)
+                            .padding(.top, 20)
+                            .padding(.bottom, 12)
+                        
+                        // Change Password
+                        Button {
+                            withAnimation {
+                                showMenu = false
+                            }
+                            onChangePassword()
+                        } label: {
+                            HStack(spacing: 16) {
+                                Image(systemName: "lock.fill")
+                                    .font(.system(size: 18))
+                                    .foregroundColor(.blue)
+                                    .frame(width: 24)
+                                
+                                Text("Change Password")
+                                    .font(.system(size: 16, weight: .medium))
+                                    .foregroundColor(.primary)
+                                
+                                Spacer()
+                                
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 12, weight: .semibold))
+                                    .foregroundColor(.gray.opacity(0.5))
+                            }
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 16)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(PlainButtonStyle())
+                        
+                        Divider()
+                            .padding(.leading, 60)
+                        
+                        // Profile Settings
+                        Button {
+                            withAnimation {
+                                showMenu = false
+                            }
+                            onProfileSettings()
+                        } label: {
+                            HStack(spacing: 16) {
+                                Image(systemName: "person.circle.fill")
+                                    .font(.system(size: 18))
+                                    .foregroundColor(.blue)
+                                    .frame(width: 24)
+                                
+                                Text("Profile Settings")
+                                    .font(.system(size: 16, weight: .medium))
+                                    .foregroundColor(.primary)
+                                
+                                Spacer()
+                                
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 12, weight: .semibold))
+                                    .foregroundColor(.gray.opacity(0.5))
+                            }
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 16)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(PlainButtonStyle())
+                        
+                        Divider()
+                            .padding(.leading, 60)
+                        
+                        Spacer()
+                        
+                        // Logout Button (at bottom)
+                        Button {
+                            onLogout()
+                        } label: {
+                            HStack(spacing: 16) {
+                                Image(systemName: "rectangle.portrait.and.arrow.right")
+                                    .font(.system(size: 18))
+                                    .foregroundColor(.red)
+                                    .frame(width: 24)
+                                
+                                Text("Logout")
+                                    .font(.system(size: 16, weight: .semibold))
+                                    .foregroundColor(.red)
+                                
+                                Spacer()
+                                
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 12, weight: .semibold))
+                                    .foregroundColor(.red.opacity(0.5))
+                            }
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 16)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(PlainButtonStyle())
+                        .padding(.bottom, 30)
+                    }
+                    .background(Color.white)
+                }
+                .frame(width: UIScreen.main.bounds.width * 0.75) // 75% of screen width
+                .background(Color.white)
+                .shadow(color: Color.black.opacity(0.2), radius: 10, x: 5, y: 0)
+                
+                Spacer()
+            }
+        }
+        .transition(.move(edge: .leading))
+    }
+}
+
 // MARK: - API MODELS
 
 struct StudentMatchedInternshipsResponse: Codable {
@@ -71,34 +239,139 @@ struct StudentHome: View {
 
     @State private var alertMessage: String?
     @State private var showAlert = false
+    @State private var showMenu = false
+    @State private var showLogoutAlert = false
+    @State private var showChangePasswordSheet = false
+    @State private var showProfileSettingsSheet = false
+    
+    @Environment(\.dismiss) private var dismiss
+    
+    // Tab selection
+    private enum StudentTab: Hashable {
+        case home
+        case companies
+        case notifications
+    }
+    
+    @State private var selectedTab: StudentTab = .home
 
     var body: some View {
-        VStack(spacing: 0) {
-            header
-
-            if isLoading {
-                Spacer()
-                ProgressView()
-                Spacer()
-            } else if let errorMessage {
-                Spacer()
-                Text(errorMessage)
-                    .foregroundColor(.red)
-                    .multilineTextAlignment(.center)
-                    .padding()
-                Spacer()
-            } else {
-                content
-            }
+        TabView(selection: $selectedTab) {
+            // Home Tab
+            homeTab
+                .tabItem {
+                    Label("Home", systemImage: "house.fill")
+                }
+                .tag(StudentTab.home)
+            
+            // Companies Tab
+            StudentCompanyView(userId: userId, regNo: regNo, email: email)
+                .tabItem {
+                    Label("Companies", systemImage: "building.2")
+                }
+                .tag(StudentTab.companies)
+            
+            // Notifications Tab
+            StudentNotificationsView(regNo: regNo, email: email)
+                .tabItem {
+                    Label("Notifications", systemImage: "bell")
+                }
+                .tag(StudentTab.notifications)
         }
-        .background(Color(white: 0.97).ignoresSafeArea())
-        .task {
-            await fetchInternships()
+        .accentColor(.blue)
+        .onChange(of: selectedTab) { newTab in
+            // Refresh companies when Companies tab is selected
+            if newTab == .companies {
+                // The StudentCompanyView will handle the API call via its .task modifier
+                // This ensures fresh data is loaded when the tab is selected
+            }
         }
         .alert("Message", isPresented: $showAlert) {
             Button("OK", role: .cancel) {}
         } message: {
             Text(alertMessage ?? "")
+        }
+        .alert("Logout", isPresented: $showLogoutAlert) {
+            Button("Cancel", role: .cancel) {}
+            Button("Logout", role: .destructive) {
+                handleLogout()
+            }
+        } message: {
+            Text("Are you sure you want to logout?")
+        }
+        .sheet(isPresented: $showChangePasswordSheet) {
+            StudentChangePasswordView(regNo: regNo)
+        }
+        .sheet(isPresented: $showProfileSettingsSheet) {
+            StudentProfileSettingsView(regNo: regNo)
+        }
+        .navigationBarBackButtonHidden(true)
+    }
+    
+    // MARK: - Logout Handler
+    private func handleLogout() {
+        // Dismiss the current view to go back to login
+        // This works with NavigationStack navigation
+        dismiss()
+    }
+    
+    // MARK: - Home Tab Content
+    private var homeTab: some View {
+        ZStack {
+            VStack(spacing: 0) {
+                header
+
+                if isLoading {
+                    Spacer()
+                    ProgressView()
+                    Spacer()
+                } else if let errorMessage {
+                    Spacer()
+                    Text(errorMessage)
+                        .foregroundColor(.red)
+                        .multilineTextAlignment(.center)
+                        .padding()
+                    Spacer()
+                } else {
+                    content
+                }
+            }
+            .background(Color(white: 0.97).ignoresSafeArea())
+            .disabled(showMenu)
+            .blur(radius: showMenu ? 3 : 0)
+            .task {
+                await fetchInternships()
+            }
+            
+            // Side Menu
+            if showMenu {
+                StudentSideMenuView(
+                    showMenu: $showMenu,
+                    email: email,
+                    regNo: regNo,
+                    onChangePassword: {
+                        withAnimation(.easeInOut(duration: 0.3)) {
+                            showMenu = false
+                        }
+                        showChangePasswordSheet = true
+                    },
+                    onProfileSettings: {
+                        withAnimation(.easeInOut(duration: 0.3)) {
+                            showMenu = false
+                        }
+                        showProfileSettingsSheet = true
+                    },
+                    onLogout: {
+                        showLogoutAlert = true
+                        withAnimation(.easeInOut(duration: 0.3)) {
+                            showMenu = false
+                        }
+                    }
+                )
+                .zIndex(1000)
+                .transition(.move(edge: .leading))
+                .animation(.easeInOut(duration: 0.3), value: showMenu)
+            }
         }
     }
 
@@ -107,7 +380,9 @@ struct StudentHome: View {
     private var header: some View {
         HStack {
             Button {
-                // TODO: open drawer
+                withAnimation {
+                    showMenu.toggle()
+                }
             } label: {
                 Image(systemName: "line.3.horizontal")
                     .font(.system(size: 22, weight: .medium))
@@ -166,10 +441,9 @@ struct StudentHome: View {
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 12)
-                .padding(.bottom, 80) // for fake tab bar
+                .padding(.bottom, 20)
             }
 
-            bottomBar
         }
     }
 
@@ -348,38 +622,6 @@ struct StudentHome: View {
         .shadow(color: Color.black.opacity(0.05), radius: 4, y: 2)
     }
 
-    // MARK: - Bottom bar (fake tab bar, non-functional for now)
-
-    private var bottomBar: some View {
-        HStack {
-            VStack {
-                Image(systemName: "house.fill")
-                Text("Home")
-            }
-            .font(.system(size: 11))
-            .foregroundColor(.blue)
-            .frame(maxWidth: .infinity)
-
-            VStack {
-                Image(systemName: "building.2")
-                Text("Companies")
-            }
-            .font(.system(size: 11))
-            .foregroundColor(.gray)
-            .frame(maxWidth: .infinity)
-
-            VStack {
-                Image(systemName: "bell")
-                Text("Notifications")
-            }
-            .font(.system(size: 11))
-            .foregroundColor(.gray)
-            .frame(maxWidth: .infinity)
-        }
-        .padding(.top, 6)
-        .padding(.bottom, 8)
-        .background(Color.white.shadow(color: Color.black.opacity(0.05), radius: 4, y: -2))
-    }
 
     // MARK: - Helpers
 

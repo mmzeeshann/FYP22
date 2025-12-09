@@ -565,6 +565,7 @@
 //    }
 //}
 //
+//
 import SwiftUI
 
 struct ADHome: View {
@@ -836,14 +837,15 @@ struct ADHome: View {
     
     var companiesList: some View {
         ScrollView {
-            LazyVStack(spacing: 12) {
+            LazyVStack(spacing: 16) {
                 ForEach(companies) { company in
                     CompanyCard(company: company, onViewStudents: {
                         fetchJoinedStudents(for: company)
-                    })
+                    }, apiBase: apiBase)
                 }
             }
             .padding(.horizontal, 16)
+            .padding(.top, 12)
             .padding(.bottom, 20)
         }
     }
