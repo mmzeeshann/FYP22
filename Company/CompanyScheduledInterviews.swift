@@ -1,0 +1,1548 @@
+import SwiftUI
+
+// MARK: - API Models for Scheduled Interviews
+
+struct ScheduledInterviewResponse: Codable, Identifiable {
+    let id = UUID()
+
+    let interview_id: Int
+    let interview_type: String?
+    let ref_id: Int?
+    let scheduled_date: String?
+    let start_time: String?
+    let end_time: String?
+    let mode: String?
+    let venue: String?
+    let room_no: String?
+    let interviewer_name: String?
+    let interview_status: String?
+
+    let Reg_No: String?
+    let StudentName: String?
+    let s_email: String?
+    let DOMICILE: String?
+    let Sex: String?
+    let Sess: String?
+    let Section: String?
+    let Degree_Received: String?
+    let Year: String?
+    let s_profilepic: String?
+    let CGPA: String?
+
+    let Skills: [InterviewSkill]?
+    let Technologies: [InterviewTechnology]?
+
+    private enum CodingKeys: String, CodingKey {
+        case interview_id, interview_type, ref_id, scheduled_date, start_time, end_time, mode, venue, room_no, interviewer_name, interview_status
+        case Reg_No, StudentName, s_email, DOMICILE, Sex, Sess, Section, Degree_Received, Year, s_profilepic, CGPA
+        case Skills, Technologies
+    }
+}
+
+struct InterviewSkill: Codable, Identifiable {
+    var id = UUID()
+
+    let skill_name: String?
+    let skill_level: String?
+
+    private enum CodingKeys: String, CodingKey {
+        case skill_name, skill_level
+    }
+}
+
+struct InterviewTechnology: Codable, Identifiable {
+    var id = UUID()
+
+    let tech_name: String?
+    let tech_level: String?
+
+    private enum CodingKeys: String, CodingKey {
+        case tech_name, tech_level
+    }
+}
+
+// MARK: - Main View
+
+struct CompanyScheduledInterviews: View {
+    let companyId: Int
+    let userId: Int
+    let internshipId: Int
+    let internshipTitle: String
+
+    @State private var isLoading = true
+    @State private var errorMessage: String?
+    @State private var interviews: [ScheduledInterviewResponse] = []
+    @State private var searchText = ""
+    @State private var selectedFilter = "All"
+    @State private var showingInterviewDetail = false
+    @State private var selectedInterview: ScheduledInterviewResponse?
+
+    private let apiBase = "http://10.211.55.6/ILOMSAppWebApi"
+
+    private let filterOptions = ["All", "Today", "Upcoming", "Completed", "Cancelled"]
+
+    var body: some View {
+        NavigationView {
+            VStack(spacing: 0) {
+                // Header
+                headerView
+
+                // Search and Filter
+                searchAndFilterView
+
+                // Main Content
+                if isLoading {
+                    loadingView
+                } else if let errorMessage = errorMessage {
+                    errorView(errorMessage: errorMessage)
+                } else if interviews.isEmpty {
+                    emptyView
+                } else {
+                    // Interviews List
+                    interviewsListView
+                }
+            }
+            .background(Color(.systemGroupedBackground).ignoresSafeArea())
+            .navigationBarHidden(true)
+            .task {
+                await fetchScheduledInterviews()
+            }
+            .sheet(isPresented: $showingInterviewDetail) {
+                if let interview = selectedInterview {
+                    InterviewDetailView(interview: interview)
+                }
+            }
+        }
+    }
+
+    // MARK: - Header View
+
+    private var headerView: some View {
+        VStack(spacing: 0) {
+            HStack {
+                NavigationLink(destination: EmptyView()) {
+                    Image(systemName: "chevron.left")
+                        .font(.system(size: 20, weight: .medium))
+                        .foregroundColor(.blue)
+                }
+
+                Spacer()
+
+                VStack(spacing: 4) {
+                    Text(internshipTitle)
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundColor(.primary)
+                        .lineLimit(1)
+
+                    Text("Scheduled Interviews")
+                        .font(.system(size: 12))
+                        .foregroundColor(.gray)
+                }
+
+                Spacer()
+
+                // Empty space for alignment
+                NavigationLink(destination: EmptyView()) {
+                    Image(systemName: "chevron.left")
+                        .font(.system(size: 20, weight: .medium))
+                        .foregroundColor(.clear)
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+
+            Divider()
+        }
+        .background(Color.white)
+    }
+
+    // MARK: - Search and Filter View
+
+    private var searchAndFilterView: some View {
+        VStack(spacing: 12) {
+            // Search Bar
+            HStack {
+                Image(systemName: "magnifyingglass")
+                    .foregroundColor(.gray)
+                    .font(.system(size: 14))
+
+                TextField("Search by student name or reg no...", text: $searchText)
+                    .font(.system(size: 14))
+                    .textFieldStyle(PlainTextFieldStyle())
+
+                if !searchText.isEmpty {
+                    Button(action: { searchText = "" }) {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundColor(.gray)
+                            .font(.system(size: 14))
+                    }
+                }
+            }
+            .padding(.horizontal, 12)
+            .frame(height: 36)
+            .background(Color.white)
+            .cornerRadius(8)
+            .padding(.horizontal, 16)
+
+            // Filter Chips
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(filterOptions, id: \.self) { option in
+                        FilterChip(
+                            title: option,
+                            isSelected: selectedFilter == option,
+                            action: { selectedFilter = option }
+                        )
+                    }
+                }
+                .padding(.horizontal, 16)
+            }
+            .padding(.bottom, 8)
+        }
+        .padding(.top, 12)
+        .background(Color.white)
+    }
+
+    // MARK: - Loading View
+
+    private var loadingView: some View {
+        VStack {
+            Spacer()
+            ProgressView("Loading interviews...")
+            Spacer()
+        }
+    }
+
+    // MARK: - Error View
+
+    private func errorView(errorMessage: String) -> some View {
+        VStack {
+            Spacer()
+            VStack(spacing: 20) {
+                Image(systemName: "exclamationmark.triangle")
+                    .font(.system(size: 50))
+                    .foregroundColor(.orange)
+
+                VStack(spacing: 8) {
+                    Text("Failed to load interviews")
+                        .font(.system(size: 18, weight: .semibold))
+                        .foregroundColor(.primary)
+
+                    Text(errorMessage)
+                        .font(.system(size: 14))
+                        .foregroundColor(.gray)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 24)
+                }
+
+                Button("Retry") {
+                    Task {
+                        await fetchScheduledInterviews()
+                    }
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(.blue)
+            }
+            .padding()
+            Spacer()
+        }
+    }
+
+    // MARK: - Empty View
+
+    private var emptyView: some View {
+        VStack {
+            Spacer()
+            VStack(spacing: 16) {
+                Image(systemName: "calendar.badge.exclamationmark")
+                    .font(.system(size: 50))
+                    .foregroundColor(.gray)
+
+                VStack(spacing: 8) {
+                    Text("No scheduled interviews")
+                        .font(.system(size: 18, weight: .medium))
+                        .foregroundColor(.primary)
+
+                    Text("Schedule interviews for applicants to appear here")
+                        .font(.system(size: 14))
+                        .foregroundColor(.gray.opacity(0.8))
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 24)
+                }
+
+                Button("Refresh") {
+                    Task {
+                        await fetchScheduledInterviews()
+                    }
+                }
+                .buttonStyle(.bordered)
+                .tint(.blue)
+            }
+            .padding()
+            Spacer()
+        }
+    }
+
+    // MARK: - Interviews List View
+
+    private var interviewsListView: some View {
+        ScrollView {
+            LazyVStack(spacing: 12) {
+                ForEach(filteredInterviews) { interview in
+                    interviewCard(interview)
+                        .padding(.horizontal, 16)
+                }
+            }
+            .padding(.vertical, 16)
+        }
+    }
+
+    private func interviewCard(_ interview: ScheduledInterviewResponse) -> some View {
+        Button(action: {
+            selectedInterview = interview
+            showingInterviewDetail = true
+        }) {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(alignment: .top, spacing: 12) {
+                    // Interview Status Badge
+                    statusBadge(interview.interview_status ?? "scheduled")
+
+                    // Student Info
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(interview.StudentName ?? "Unknown Student")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundColor(.primary)
+
+                        Text(interview.Reg_No ?? "")
+                            .font(.system(size: 13))
+                            .foregroundColor(.gray)
+
+                        if let cgpa = interview.CGPA, cgpa != "N/A" {
+                            Text("CGPA: \(cgpa)")
+                                .font(.system(size: 12))
+                                .foregroundColor(cgpaColor(cgpa))
+                        }
+                    }
+
+                    Spacer()
+
+                    // Chevron for details
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 14))
+                        .foregroundColor(.gray)
+                }
+
+                Divider()
+
+                // Interview Details
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack {
+                        Image(systemName: "calendar")
+                            .font(.system(size: 11))
+                            .foregroundColor(.gray)
+                        Text(formatInterviewDate(interview.scheduled_date ?? ""))
+                            .font(.system(size: 12))
+                            .foregroundColor(.gray)
+                    }
+
+                    HStack {
+                        Image(systemName: "clock")
+                            .font(.system(size: 11))
+                            .foregroundColor(.gray)
+                        Text("\(formatTime(interview.start_time ?? "")) - \(formatTime(interview.end_time ?? ""))")
+                            .font(.system(size: 12))
+                            .foregroundColor(.gray)
+                    }
+
+                    HStack {
+                        Image(systemName: "mappin.circle")
+                            .font(.system(size: 11))
+                            .foregroundColor(.gray)
+                        Text(interview.venue ?? "Venue not specified")
+                            .font(.system(size: 12))
+                            .foregroundColor(.gray)
+                            .lineLimit(1)
+                    }
+
+                    HStack {
+                        Image(systemName: "person.fill")
+                            .font(.system(size: 11))
+                            .foregroundColor(.gray)
+                        Text("Interviewer: \(interview.interviewer_name ?? "Company HR")")
+                            .font(.system(size: 12))
+                            .foregroundColor(.gray)
+                    }
+                }
+            }
+            .padding(12)
+            .background(Color.white)
+            .cornerRadius(12)
+            .shadow(color: Color.black.opacity(0.05), radius: 4, y: 2)
+        }
+        .buttonStyle(PlainButtonStyle())
+    }
+
+    private func statusBadge(_ status: String) -> some View {
+        let (text, color) = statusInfo(for: status)
+
+        return Text(text)
+            .font(.system(size: 10, weight: .semibold))
+            .foregroundColor(.white)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 2)
+            .background(color)
+            .cornerRadius(4)
+    }
+
+    private func statusInfo(for status: String) -> (String, Color) {
+        switch status.lowercased() {
+        case "completed":
+            return ("Completed", .green)
+        case "scheduled":
+            return ("Scheduled", .blue)
+        case "cancelled":
+            return ("Cancelled", .red)
+        case "rescheduled":
+            return ("Rescheduled", .orange)
+        default:
+            return (status.capitalized, .gray)
+        }
+    }
+
+    // MARK: - Filter Chip View
+
+    struct FilterChip: View {
+        let title: String
+        let isSelected: Bool
+        let action: () -> Void
+
+        var body: some View {
+            Button(action: action) {
+                Text(title)
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundColor(isSelected ? .white : .blue)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(isSelected ? Color.blue : Color.blue.opacity(0.1))
+                    .cornerRadius(16)
+            }
+        }
+    }
+
+    // MARK: - Interview Detail View
+
+    struct InterviewDetailView: View {
+        let interview: ScheduledInterviewResponse
+
+        @Environment(\.presentationMode) var presentationMode
+
+        var body: some View {
+            NavigationView {
+                ScrollView {
+                    VStack(spacing: 16) {
+                        // Header
+                        VStack(spacing: 12) {
+                            statusBadgeLarge(interview.interview_status ?? "scheduled")
+
+                            Text(interview.StudentName ?? "Unknown Student")
+                                .font(.system(size: 20, weight: .bold))
+
+                            Text(interview.Reg_No ?? "")
+                                .font(.system(size: 14))
+                                .foregroundColor(.gray)
+                        }
+                        .padding(.top, 20)
+
+                        // Interview Details Card
+                        infoCard(title: "Interview Details") {
+                            VStack(spacing: 10) {
+                                detailRow(icon: "calendar", title: "Date", value: formatInterviewDate(interview.scheduled_date ?? ""))
+                                detailRow(icon: "clock", title: "Time", value: "\(formatTime(interview.start_time ?? "")) - \(formatTime(interview.end_time ?? ""))")
+                                detailRow(icon: "mappin.circle", title: "Venue", value: interview.venue ?? "Not specified")
+                                detailRow(icon: "person.fill", title: "Interviewer", value: interview.interviewer_name ?? "Company HR")
+                                detailRow(icon: "video", title: "Mode", value: interview.mode?.capitalized ?? "Onsite")
+                                if let room = interview.room_no, !room.isEmpty {
+                                    detailRow(icon: "door.left.hand.open", title: "Room", value: room)
+                                }
+                            }
+                        }
+
+                        // Student Info Card
+                        infoCard(title: "Student Information") {
+                            VStack(spacing: 8) {
+                                detailRow(icon: "envelope", title: "Email", value: interview.s_email ?? "N/A")
+                                detailRow(icon: "person.fill", title: "Gender", value: interview.Sex ?? "N/A")
+                                detailRow(icon: "location", title: "Domicile", value: interview.DOMICILE ?? "N/A")
+                                detailRow(icon: "graduationcap", title: "Degree", value: interview.Degree_Received ?? "N/A")
+                                detailRow(icon: "building.columns", title: "Section", value: interview.Section ?? "N/A")
+                                detailRow(icon: "calendar", title: "Session", value: interview.Sess ?? "N/A")
+                                detailRow(icon: "number", title: "Year", value: interview.Year ?? "N/A")
+                                if let cgpa = interview.CGPA, cgpa != "N/A" {
+                                    detailRow(icon: "star.fill", title: "CGPA", value: cgpa, isHighlighted: true)
+                                }
+                            }
+                        }
+
+                        // Skills
+                        if let skills = interview.Skills, !skills.isEmpty {
+                            infoCard(title: "Skills") {
+                                VStack(spacing: 8) {
+                                    ForEach(skills) { skill in
+                                        HStack {
+                                            Text(skill.skill_name ?? "")
+                                                .font(.system(size: 14))
+                                            Spacer()
+                                            Text(skill.skill_level ?? "")
+                                                .font(.system(size: 12, weight: .medium))
+                                                .padding(.horizontal, 8)
+                                                .padding(.vertical, 2)
+                                                .background(Color.blue.opacity(0.1))
+                                                .foregroundColor(.blue)
+                                                .cornerRadius(4)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        // Technologies
+                        if let technologies = interview.Technologies, !technologies.isEmpty {
+                            infoCard(title: "Technologies") {
+                                VStack(spacing: 8) {
+                                    ForEach(technologies) { tech in
+                                        HStack {
+                                            Text(tech.tech_name ?? "")
+                                                .font(.system(size: 14))
+                                            Spacer()
+                                            Text(tech.tech_level ?? "")
+                                                .font(.system(size: 12, weight: .medium))
+                                                .padding(.horizontal, 8)
+                                                .padding(.vertical, 2)
+                                                .background(Color.green.opacity(0.1))
+                                                .foregroundColor(.green)
+                                                .cornerRadius(4)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 20)
+                }
+                .navigationTitle("Interview Details")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .navigationBarTrailing) {
+                        Button("Close") {
+                            presentationMode.wrappedValue.dismiss()
+                        }
+                    }
+                }
+            }
+        }
+
+        private func statusBadgeLarge(_ status: String) -> some View {
+            let (text, color) = statusInfo(for: status)
+
+            return Text(text)
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundColor(.white)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+                .background(color)
+                .cornerRadius(8)
+        }
+
+        private func statusInfo(for status: String) -> (String, Color) {
+            switch status.lowercased() {
+            case "completed":
+                return ("Completed", .green)
+            case "scheduled":
+                return ("Scheduled", .blue)
+            case "cancelled":
+                return ("Cancelled", .red)
+            case "rescheduled":
+                return ("Rescheduled", .orange)
+            default:
+                return (status.capitalized, .gray)
+            }
+        }
+
+        private func infoCard<Content: View>(title: String, @ViewBuilder content: () -> Content) -> some View {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(title)
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundColor(.primary)
+
+                content()
+            }
+            .padding(16)
+            .background(Color.white)
+            .cornerRadius(12)
+            .shadow(color: Color.black.opacity(0.05), radius: 4, y: 2)
+        }
+
+        private func detailRow(icon: String, title: String, value: String, isHighlighted: Bool = false) -> some View {
+            HStack {
+                Image(systemName: icon)
+                    .font(.system(size: 14))
+                    .foregroundColor(.gray)
+                    .frame(width: 24)
+
+                Text(title)
+                    .font(.system(size: 14))
+                    .foregroundColor(.gray)
+                    .frame(width: 80, alignment: .leading)
+
+                Text(value)
+                    .font(.system(size: 14, weight: isHighlighted ? .bold : .regular))
+                    .foregroundColor(isHighlighted ? .blue : .primary)
+
+                Spacer()
+            }
+        }
+
+        private func formatInterviewDate(_ dateString: String) -> String {
+            let inputFormatter = DateFormatter()
+            inputFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
+            inputFormatter.locale = Locale(identifier: "en_US_POSIX")
+
+            if let date = inputFormatter.date(from: dateString) {
+                let outputFormatter = DateFormatter()
+                outputFormatter.dateFormat = "MMM d, yyyy"
+                return outputFormatter.string(from: date)
+            }
+            return dateString
+        }
+
+        private func formatTime(_ timeString: String) -> String {
+            // Assuming time is in "HH:mm:ss" format
+            let inputFormatter = DateFormatter()
+            inputFormatter.dateFormat = "HH:mm:ss"
+            inputFormatter.locale = Locale(identifier: "en_US_POSIX")
+
+            if let date = inputFormatter.date(from: timeString) {
+                let outputFormatter = DateFormatter()
+                outputFormatter.dateFormat = "hh:mm a"
+                return outputFormatter.string(from: date)
+            }
+            return timeString
+        }
+    }
+
+    // MARK: - Helper Methods
+
+    private var filteredInterviews: [ScheduledInterviewResponse] {
+        var filtered = interviews
+
+        // Apply search filter
+        if !searchText.isEmpty {
+            let query = searchText.lowercased()
+            filtered = filtered.filter {
+                ($0.StudentName?.lowercased().contains(query) ?? false) ||
+                ($0.Reg_No?.lowercased().contains(query) ?? false) ||
+                ($0.s_email?.lowercased().contains(query) ?? false)
+            }
+        }
+
+        // Apply status filter
+        if selectedFilter != "All" {
+            let statusMap: [String: String] = [
+                "Today": "scheduled",
+                "Upcoming": "scheduled",
+                "Completed": "completed",
+                "Cancelled": "cancelled"
+            ]
+
+            if let targetStatus = statusMap[selectedFilter] {
+                filtered = filtered.filter { ($0.interview_status ?? "").lowercased() == targetStatus }
+            }
+        }
+
+        return filtered
+    }
+
+    private func cgpaColor(_ cgpa: String) -> Color {
+        if let value = Double(cgpa) {
+            if value >= 3.5 { return .green }
+            if value >= 3.0 { return .blue }
+            if value >= 2.5 { return .orange }
+            return .red
+        }
+        return .gray
+    }
+
+    private func formatInterviewDate(_ dateString: String) -> String {
+        let inputFormatter = DateFormatter()
+        inputFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
+        inputFormatter.locale = Locale(identifier: "en_US_POSIX")
+
+        if let date = inputFormatter.date(from: dateString) {
+            let outputFormatter = DateFormatter()
+            outputFormatter.dateFormat = "MMM d, yyyy"
+            return outputFormatter.string(from: date)
+        }
+        return dateString
+    }
+
+    private func formatTime(_ timeString: String) -> String {
+        // Assuming time is in "HH:mm:ss" format
+        let inputFormatter = DateFormatter()
+        inputFormatter.dateFormat = "HH:mm:ss"
+        inputFormatter.locale = Locale(identifier: "en_US_POSIX")
+
+        if let date = inputFormatter.date(from: timeString) {
+            let outputFormatter = DateFormatter()
+            outputFormatter.dateFormat = "hh:mm a"
+            return outputFormatter.string(from: date)
+        }
+        return timeString
+    }
+
+    // MARK: - API Call
+
+    @MainActor
+    private func fetchScheduledInterviews() async {
+        isLoading = true
+        errorMessage = nil
+
+        defer { isLoading = false }
+
+        // Note: Your API endpoint is /api/company/interviews/scheduled/{companyId}
+        // But it filters by interview_status == "completed"
+        // You might need to adjust this or create a new endpoint
+        guard let url = URL(string: "\(apiBase)/api/company/interviews/scheduled/\(companyId)") else {
+            errorMessage = "Invalid URL"
+            return
+        }
+
+        print("Fetching scheduled interviews from: \(url.absoluteString)")
+
+        do {
+            let (data, response) = try await URLSession.shared.data(from: url)
+
+            if let httpResponse = response as? HTTPURLResponse {
+                print("Response status: \(httpResponse.statusCode)")
+
+                if !(200...299).contains(httpResponse.statusCode) {
+                    // Try to extract error message from response
+                    if let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                       let message = json["Message"] as? String ?? json["message"] as? String {
+                        errorMessage = "Server error: \(httpResponse.statusCode) - \(message)"
+                    } else {
+                        errorMessage = "Server error: \(httpResponse.statusCode)"
+                    }
+                    return
+                }
+            }
+
+            // Print raw response for debugging
+            if let responseString = String(data: data, encoding: .utf8) {
+                print("=== API RESPONSE ===")
+                print(responseString)
+                print("=== END RESPONSE ===")
+            }
+
+            // Decode the response
+            let decoder = JSONDecoder()
+            let interviewsArray = try decoder.decode([ScheduledInterviewResponse].self, from: data)
+
+            // Filter by internship ID if needed
+            interviews = interviewsArray.filter { $0.ref_id == internshipId }
+            print("Successfully loaded \(interviews.count) interviews for internship \(internshipId)")
+
+        } catch {
+            print("Fetch error: \(error)")
+            errorMessage = "Failed to load interviews: \(error.localizedDescription)"
+        }
+    }
+}
+
+// MARK: - Preview
+
+struct CompanyScheduledInterviews_Previews: PreviewProvider {
+    static var previews: some View {
+        CompanyScheduledInterviews(
+            companyId: 1,
+            userId: 1,
+            internshipId: 123,
+            internshipTitle: "AI Engineer Internship"
+        )
+    }
+}
+
+
+//import SwiftUI
+//
+//// MARK: - API Models for Scheduled Interviews
+//
+//struct ScheduledInterviewResponse: Codable, Identifiable {
+//    let id = UUID()
+//
+//    let interview_id: Int
+//    let interview_type: String?
+//    let ref_id: Int?
+//    let scheduled_date: String?
+//    let start_time: String?
+//    let end_time: String?
+//    let mode: String?
+//    let venue: String?
+//    let room_no: String?
+//    let interviewer_name: String?
+//    let interview_status: String?
+//
+//    let Reg_No: String?
+//    let StudentName: String?
+//    let s_email: String?
+//    let DOMICILE: String?
+//    let Sex: String?
+//    let Sess: String?
+//    let Section: String?
+//    let Degree_Received: String?
+//    let Year: String?
+//    let s_profilepic: String?
+//    let CGPA: String?
+//
+//    let Skills: [InterviewSkill]?
+//    let Technologies: [InterviewTechnology]?
+//
+//    private enum CodingKeys: String, CodingKey {
+//        case interview_id, interview_type, ref_id, scheduled_date, start_time, end_time, mode, venue, room_no, interviewer_name, interview_status
+//        case Reg_No, StudentName, s_email, DOMICILE, Sex, Sess, Section, Degree_Received, Year, s_profilepic, CGPA
+//        case Skills, Technologies
+//    }
+//}
+//
+//struct InterviewSkill: Codable, Identifiable {
+//    var id = UUID()
+//
+//    let skill_name: String?
+//    let skill_level: String?
+//
+//    private enum CodingKeys: String, CodingKey {
+//        case skill_name, skill_level
+//    }
+//}
+//
+//struct InterviewTechnology: Codable, Identifiable {
+//    var id = UUID()
+//
+//    let tech_name: String?
+//    let tech_level: String?
+//
+//    private enum CodingKeys: String, CodingKey {
+//        case tech_name, tech_level
+//    }
+//}
+//
+//// MARK: - Main View
+//
+//struct CompanyScheduledInterviews: View {
+//    let companyId: Int
+//    let userId: Int
+//    let internshipId: Int
+//    let internshipTitle: String
+//
+//    @State private var isLoading = true
+//    @State private var errorMessage: String?
+//    @State private var interviews: [ScheduledInterviewResponse] = []
+//    @State private var searchText = ""
+//    @State private var selectedFilter = "All"
+//    @State private var showingInterviewDetail = false
+//    @State private var selectedInterview: ScheduledInterviewResponse?
+//
+//    private let apiBase = "http://10.211.55.6/ILOMSAppWebApi"
+//
+//    private let filterOptions = ["All", "Today", "Upcoming", "Completed", "Cancelled"]
+//
+//    var body: some View {
+//        NavigationView {
+//            VStack(spacing: 0) {
+//                // Header
+//                headerView
+//
+//                // Search and Filter
+//                searchAndFilterView
+//
+//                // Main Content
+//                if isLoading {
+//                    loadingView
+//                } else if let errorMessage = errorMessage {
+//                    errorView(errorMessage: errorMessage)
+//                } else if interviews.isEmpty {
+//                    emptyView
+//                } else {
+//                    // Interviews List
+//                    interviewsListView
+//                }
+//            }
+//            .background(Color(.systemGroupedBackground).ignoresSafeArea())
+//            .navigationBarHidden(true)
+//            .task {
+//                await fetchScheduledInterviews()
+//            }
+//            .sheet(isPresented: $showingInterviewDetail) {
+//                if let interview = selectedInterview {
+//                    InterviewDetailView(interview: interview)
+//                }
+//            }
+//        }
+//    }
+//
+//    // MARK: - Header View
+//
+//    private var headerView: some View {
+//        VStack(spacing: 0) {
+//            HStack {
+//                NavigationLink(destination: EmptyView()) {
+//                    Image(systemName: "chevron.left")
+//                        .font(.system(size: 20, weight: .medium))
+//                        .foregroundColor(.blue)
+//                }
+//
+//                Spacer()
+//
+//                VStack(spacing: 4) {
+//                    Text(internshipTitle)
+//                        .font(.system(size: 16, weight: .semibold))
+//                        .foregroundColor(.primary)
+//                        .lineLimit(1)
+//
+//                    Text("Scheduled Interviews")
+//                        .font(.system(size: 12))
+//                        .foregroundColor(.gray)
+//                }
+//
+//                Spacer()
+//
+//                // Empty space for alignment
+//                NavigationLink(destination: EmptyView()) {
+//                    Image(systemName: "chevron.left")
+//                        .font(.system(size: 20, weight: .medium))
+//                        .foregroundColor(.clear)
+//                }
+//            }
+//            .padding(.horizontal, 16)
+//            .padding(.vertical, 12)
+//
+//            Divider()
+//        }
+//        .background(Color.white)
+//    }
+//
+//    // MARK: - Search and Filter View
+//
+//    private var searchAndFilterView: some View {
+//        VStack(spacing: 12) {
+//            // Search Bar
+//            HStack {
+//                Image(systemName: "magnifyingglass")
+//                    .foregroundColor(.gray)
+//                    .font(.system(size: 14))
+//
+//                TextField("Search by student name or reg no...", text: $searchText)
+//                    .font(.system(size: 14))
+//                    .textFieldStyle(PlainTextFieldStyle())
+//
+//                if !searchText.isEmpty {
+//                    Button(action: { searchText = "" }) {
+//                        Image(systemName: "xmark.circle.fill")
+//                            .foregroundColor(.gray)
+//                            .font(.system(size: 14))
+//                    }
+//                }
+//            }
+//            .padding(.horizontal, 12)
+//            .frame(height: 36)
+//            .background(Color.white)
+//            .cornerRadius(8)
+//            .padding(.horizontal, 16)
+//
+//            // Filter Chips
+//            ScrollView(.horizontal, showsIndicators: false) {
+//                HStack(spacing: 8) {
+//                    ForEach(filterOptions, id: \.self) { option in
+//                        FilterChip(
+//                            title: option,
+//                            isSelected: selectedFilter == option,
+//                            action: { selectedFilter = option }
+//                        )
+//                    }
+//                }
+//                .padding(.horizontal, 16)
+//            }
+//            .padding(.bottom, 8)
+//        }
+//        .padding(.top, 12)
+//        .background(Color.white)
+//    }
+//
+//    // MARK: - Loading View
+//
+//    private var loadingView: some View {
+//        VStack {
+//            Spacer()
+//            ProgressView("Loading interviews...")
+//            Spacer()
+//        }
+//    }
+//
+//    // MARK: - Error View
+//
+//    private func errorView(errorMessage: String) -> some View {
+//        VStack {
+//            Spacer()
+//            VStack(spacing: 20) {
+//                Image(systemName: "exclamationmark.triangle")
+//                    .font(.system(size: 50))
+//                    .foregroundColor(.orange)
+//
+//                VStack(spacing: 8) {
+//                    Text("Failed to load interviews")
+//                        .font(.system(size: 18, weight: .semibold))
+//                        .foregroundColor(.primary)
+//
+//                    Text(errorMessage)
+//                        .font(.system(size: 14))
+//                        .foregroundColor(.gray)
+//                        .multilineTextAlignment(.center)
+//                        .padding(.horizontal, 24)
+//                }
+//
+//                Button("Retry") {
+//                    Task {
+//                        await fetchScheduledInterviews()
+//                    }
+//                }
+//                .buttonStyle(.borderedProminent)
+//                .tint(.blue)
+//            }
+//            .padding()
+//            Spacer()
+//        }
+//    }
+//
+//    // MARK: - Empty View
+//
+//    private var emptyView: some View {
+//        VStack {
+//            Spacer()
+//            VStack(spacing: 16) {
+//                Image(systemName: "calendar.badge.exclamationmark")
+//                    .font(.system(size: 50))
+//                    .foregroundColor(.gray)
+//
+//                VStack(spacing: 8) {
+//                    Text("No scheduled interviews")
+//                        .font(.system(size: 18, weight: .medium))
+//                        .foregroundColor(.primary)
+//
+//                    Text("Schedule interviews for applicants to appear here")
+//                        .font(.system(size: 14))
+//                        .foregroundColor(.gray.opacity(0.8))
+//                        .multilineTextAlignment(.center)
+//                        .padding(.horizontal, 24)
+//                }
+//
+//                Button("Refresh") {
+//                    Task {
+//                        await fetchScheduledInterviews()
+//                    }
+//                }
+//                .buttonStyle(.bordered)
+//                .tint(.blue)
+//            }
+//            .padding()
+//            Spacer()
+//        }
+//    }
+//
+//    // MARK: - Interviews List View
+//
+//    private var interviewsListView: some View {
+//        ScrollView {
+//            LazyVStack(spacing: 12) {
+//                ForEach(filteredInterviews) { interview in
+//                    interviewCard(interview)
+//                        .padding(.horizontal, 16)
+//                }
+//            }
+//            .padding(.vertical, 16)
+//        }
+//    }
+//
+//    private func interviewCard(_ interview: ScheduledInterviewResponse) -> some View {
+//        Button(action: {
+//            selectedInterview = interview
+//            showingInterviewDetail = true
+//        }) {
+//            VStack(alignment: .leading, spacing: 12) {
+//                HStack(alignment: .top, spacing: 12) {
+//                    // Interview Status Badge
+//                    statusBadge(interview.interview_status ?? "scheduled")
+//
+//                    // Student Info
+//                    VStack(alignment: .leading, spacing: 4) {
+//                        Text(interview.StudentName ?? "Unknown Student")
+//                            .font(.system(size: 15, weight: .semibold))
+//                            .foregroundColor(.primary)
+//
+//                        Text(interview.Reg_No ?? "")
+//                            .font(.system(size: 13))
+//                            .foregroundColor(.gray)
+//
+//                        if let cgpa = interview.CGPA, cgpa != "N/A" {
+//                            Text("CGPA: \(cgpa)")
+//                                .font(.system(size: 12))
+//                                .foregroundColor(cgpaColor(cgpa))
+//                        }
+//                    }
+//
+//                    Spacer()
+//
+//                    // Chevron for details
+//                    Image(systemName: "chevron.right")
+//                        .font(.system(size: 14))
+//                        .foregroundColor(.gray)
+//                }
+//
+//                Divider()
+//
+//                // Interview Details
+//                VStack(alignment: .leading, spacing: 8) {
+//                    HStack {
+//                        Image(systemName: "calendar")
+//                            .font(.system(size: 11))
+//                            .foregroundColor(.gray)
+//                        Text(formatInterviewDate(interview.scheduled_date ?? ""))
+//                            .font(.system(size: 12))
+//                            .foregroundColor(.gray)
+//                    }
+//
+//                    HStack {
+//                        Image(systemName: "clock")
+//                            .font(.system(size: 11))
+//                            .foregroundColor(.gray)
+//                        Text("\(formatTime(interview.start_time ?? "")) - \(formatTime(interview.end_time ?? ""))")
+//                            .font(.system(size: 12))
+//                            .foregroundColor(.gray)
+//                    }
+//
+//                    HStack {
+//                        Image(systemName: "mappin.circle")
+//                            .font(.system(size: 11))
+//                            .foregroundColor(.gray)
+//                        Text(interview.venue ?? "Venue not specified")
+//                            .font(.system(size: 12))
+//                            .foregroundColor(.gray)
+//                            .lineLimit(1)
+//                    }
+//
+//                    HStack {
+//                        Image(systemName: "person.fill")
+//                            .font(.system(size: 11))
+//                            .foregroundColor(.gray)
+//                        Text("Interviewer: \(interview.interviewer_name ?? "Company HR")")
+//                            .font(.system(size: 12))
+//                            .foregroundColor(.gray)
+//                    }
+//                }
+//            }
+//            .padding(12)
+//            .background(Color.white)
+//            .cornerRadius(12)
+//            .shadow(color: Color.black.opacity(0.05), radius: 4, y: 2)
+//        }
+//        .buttonStyle(PlainButtonStyle())
+//    }
+//
+//    private func statusBadge(_ status: String) -> some View {
+//        let (text, color) = statusInfo(for: status)
+//
+//        return Text(text)
+//            .font(.system(size: 10, weight: .semibold))
+//            .foregroundColor(.white)
+//            .padding(.horizontal, 8)
+//            .padding(.vertical, 2)
+//            .background(color)
+//            .cornerRadius(4)
+//    }
+//
+//    private func statusInfo(for status: String) -> (String, Color) {
+//        switch status.lowercased() {
+//        case "completed":
+//            return ("Completed", .green)
+//        case "scheduled":
+//            return ("Scheduled", .blue)
+//        case "cancelled":
+//            return ("Cancelled", .red)
+//        case "rescheduled":
+//            return ("Rescheduled", .orange)
+//        default:
+//            return (status.capitalized, .gray)
+//        }
+//    }
+//
+//    // MARK: - Filter Chip View
+//
+//    struct FilterChip: View {
+//        let title: String
+//        let isSelected: Bool
+//        let action: () -> Void
+//
+//        var body: some View {
+//            Button(action: action) {
+//                Text(title)
+//                    .font(.system(size: 12, weight: .medium))
+//                    .foregroundColor(isSelected ? .white : .blue)
+//                    .padding(.horizontal, 12)
+//                    .padding(.vertical, 6)
+//                    .background(isSelected ? Color.blue : Color.blue.opacity(0.1))
+//                    .cornerRadius(16)
+//            }
+//        }
+//    }
+//
+//    // MARK: - Interview Detail View
+//
+//    struct InterviewDetailView: View {
+//        let interview: ScheduledInterviewResponse
+//
+//        @Environment(\.presentationMode) var presentationMode
+//
+//        var body: some View {
+//            NavigationView {
+//                ScrollView {
+//                    VStack(spacing: 16) {
+//                        // Header
+//                        VStack(spacing: 12) {
+//                            statusBadgeLarge(interview.interview_status ?? "scheduled")
+//
+//                            Text(interview.StudentName ?? "Unknown Student")
+//                                .font(.system(size: 20, weight: .bold))
+//
+//                            Text(interview.Reg_No ?? "")
+//                                .font(.system(size: 14))
+//                                .foregroundColor(.gray)
+//                        }
+//                        .padding(.top, 20)
+//
+//                        // Interview Details Card
+//                        infoCard(title: "Interview Details") {
+//                            VStack(spacing: 10) {
+//                                detailRow(icon: "calendar", title: "Date", value: formatInterviewDate(interview.scheduled_date ?? ""))
+//                                detailRow(icon: "clock", title: "Time", value: "\(formatTime(interview.start_time ?? "")) - \(formatTime(interview.end_time ?? ""))")
+//                                detailRow(icon: "mappin.circle", title: "Venue", value: interview.venue ?? "Not specified")
+//                                detailRow(icon: "person.fill", title: "Interviewer", value: interview.interviewer_name ?? "Company HR")
+//                                detailRow(icon: "video", title: "Mode", value: interview.mode?.capitalized ?? "Onsite")
+//                                if let room = interview.room_no, !room.isEmpty {
+//                                    detailRow(icon: "door.left.hand.open", title: "Room", value: room)
+//                                }
+//                            }
+//                        }
+//
+//                        // Student Info Card
+//                        infoCard(title: "Student Information") {
+//                            VStack(spacing: 8) {
+//                                detailRow(icon: "envelope", title: "Email", value: interview.s_email ?? "N/A")
+//                                detailRow(icon: "person.fill", title: "Gender", value: interview.Sex ?? "N/A")
+//                                detailRow(icon: "location", title: "Domicile", value: interview.DOMICILE ?? "N/A")
+//                                detailRow(icon: "graduationcap", title: "Degree", value: interview.Degree_Received ?? "N/A")
+//                                detailRow(icon: "building.columns", title: "Section", value: interview.Section ?? "N/A")
+//                                detailRow(icon: "calendar", title: "Session", value: interview.Sess ?? "N/A")
+//                                detailRow(icon: "number", title: "Year", value: interview.Year ?? "N/A")
+//                                if let cgpa = interview.CGPA, cgpa != "N/A" {
+//                                    detailRow(icon: "star.fill", title: "CGPA", value: cgpa, isHighlighted: true)
+//                                }
+//                            }
+//                        }
+//
+//                        // Skills
+//                        if let skills = interview.Skills, !skills.isEmpty {
+//                            infoCard(title: "Skills") {
+//                                VStack(spacing: 8) {
+//                                    ForEach(skills) { skill in
+//                                        HStack {
+//                                            Text(skill.skill_name ?? "")
+//                                                .font(.system(size: 14))
+//                                            Spacer()
+//                                            Text(skill.skill_level ?? "")
+//                                                .font(.system(size: 12, weight: .medium))
+//                                                .padding(.horizontal, 8)
+//                                                .padding(.vertical, 2)
+//                                                .background(Color.blue.opacity(0.1))
+//                                                .foregroundColor(.blue)
+//                                                .cornerRadius(4)
+//                                        }
+//                                    }
+//                                }
+//                            }
+//                        }
+//
+//                        // Technologies
+//                        if let technologies = interview.Technologies, !technologies.isEmpty {
+//                            infoCard(title: "Technologies") {
+//                                VStack(spacing: 8) {
+//                                    ForEach(technologies) { tech in
+//                                        HStack {
+//                                            Text(tech.tech_name ?? "")
+//                                                .font(.system(size: 14))
+//                                            Spacer()
+//                                            Text(tech.tech_level ?? "")
+//                                                .font(.system(size: 12, weight: .medium))
+//                                                .padding(.horizontal, 8)
+//                                                .padding(.vertical, 2)
+//                                                .background(Color.green.opacity(0.1))
+//                                                .foregroundColor(.green)
+//                                                .cornerRadius(4)
+//                                        }
+//                                    }
+//                                }
+//                            }
+//                        }
+//                    }
+//                    .padding(.horizontal, 16)
+//                    .padding(.bottom, 20)
+//                }
+//                .navigationTitle("Interview Details")
+//                .navigationBarTitleDisplayMode(.inline)
+//                .toolbar {
+//                    ToolbarItem(placement: .navigationBarTrailing) {
+//                        Button("Close") {
+//                            presentationMode.wrappedValue.dismiss()
+//                        }
+//                    }
+//                }
+//            }
+//        }
+//
+//        private func statusBadgeLarge(_ status: String) -> some View {
+//            let (text, color) = statusInfo(for: status)
+//
+//            return Text(text)
+//                .font(.system(size: 12, weight: .semibold))
+//                .foregroundColor(.white)
+//                .padding(.horizontal, 12)
+//                .padding(.vertical, 6)
+//                .background(color)
+//                .cornerRadius(8)
+//        }
+//
+//        private func statusInfo(for status: String) -> (String, Color) {
+//            switch status.lowercased() {
+//            case "completed":
+//                return ("Completed", .green)
+//            case "scheduled":
+//                return ("Scheduled", .blue)
+//            case "cancelled":
+//                return ("Cancelled", .red)
+//            case "rescheduled":
+//                return ("Rescheduled", .orange)
+//            default:
+//                return (status.capitalized, .gray)
+//            }
+//        }
+//
+//        private func infoCard<Content: View>(title: String, @ViewBuilder content: () -> Content) -> some View {
+//            VStack(alignment: .leading, spacing: 12) {
+//                Text(title)
+//                    .font(.system(size: 16, weight: .semibold))
+//                    .foregroundColor(.primary)
+//
+//                content()
+//            }
+//            .padding(16)
+//            .background(Color.white)
+//            .cornerRadius(12)
+//            .shadow(color: Color.black.opacity(0.05), radius: 4, y: 2)
+//        }
+//
+//        private func detailRow(icon: String, title: String, value: String, isHighlighted: Bool = false) -> some View {
+//            HStack {
+//                Image(systemName: icon)
+//                    .font(.system(size: 14))
+//                    .foregroundColor(.gray)
+//                    .frame(width: 24)
+//
+//                Text(title)
+//                    .font(.system(size: 14))
+//                    .foregroundColor(.gray)
+//                    .frame(width: 80, alignment: .leading)
+//
+//                Text(value)
+//                    .font(.system(size: 14, weight: isHighlighted ? .bold : .regular))
+//                    .foregroundColor(isHighlighted ? .blue : .primary)
+//
+//                Spacer()
+//            }
+//        }
+//
+//        private func formatInterviewDate(_ dateString: String) -> String {
+//            let inputFormatter = DateFormatter()
+//            inputFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
+//            inputFormatter.locale = Locale(identifier: "en_US_POSIX")
+//
+//            if let date = inputFormatter.date(from: dateString) {
+//                let outputFormatter = DateFormatter()
+//                outputFormatter.dateFormat = "MMM d, yyyy"
+//                return outputFormatter.string(from: date)
+//            }
+//            return dateString
+//        }
+//
+//        private func formatTime(_ timeString: String) -> String {
+//            // Assuming time is in "HH:mm:ss" format
+//            let inputFormatter = DateFormatter()
+//            inputFormatter.dateFormat = "HH:mm:ss"
+//            inputFormatter.locale = Locale(identifier: "en_US_POSIX")
+//
+//            if let date = inputFormatter.date(from: timeString) {
+//                let outputFormatter = DateFormatter()
+//                outputFormatter.dateFormat = "hh:mm a"
+//                return outputFormatter.string(from: date)
+//            }
+//            return timeString
+//        }
+//    }
+//
+//    // MARK: - Helper Methods
+//
+//    private var filteredInterviews: [ScheduledInterviewResponse] {
+//        var filtered = interviews
+//
+//        // Apply search filter
+//        if !searchText.isEmpty {
+//            let query = searchText.lowercased()
+//            filtered = filtered.filter {
+//                ($0.StudentName?.lowercased().contains(query) ?? false) ||
+//                ($0.Reg_No?.lowercased().contains(query) ?? false) ||
+//                ($0.s_email?.lowercased().contains(query) ?? false)
+//            }
+//        }
+//
+//        // Apply status filter
+//        if selectedFilter != "All" {
+//            let statusMap: [String: String] = [
+//                "Today": "scheduled",
+//                "Upcoming": "scheduled",
+//                "Completed": "completed",
+//                "Cancelled": "cancelled"
+//            ]
+//
+//            if let targetStatus = statusMap[selectedFilter] {
+//                filtered = filtered.filter { ($0.interview_status ?? "").lowercased() == targetStatus }
+//            }
+//        }
+//
+//        return filtered
+//    }
+//
+//    private func cgpaColor(_ cgpa: String) -> Color {
+//        if let value = Double(cgpa) {
+//            if value >= 3.5 { return .green }
+//            if value >= 3.0 { return .blue }
+//            if value >= 2.5 { return .orange }
+//            return .red
+//        }
+//        return .gray
+//    }
+//
+//    private func formatInterviewDate(_ dateString: String) -> String {
+//        let inputFormatter = DateFormatter()
+//        inputFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
+//        inputFormatter.locale = Locale(identifier: "en_US_POSIX")
+//
+//        if let date = inputFormatter.date(from: dateString) {
+//            let outputFormatter = DateFormatter()
+//            outputFormatter.dateFormat = "MMM d, yyyy"
+//            return outputFormatter.string(from: date)
+//        }
+//        return dateString
+//    }
+//
+//    private func formatTime(_ timeString: String) -> String {
+//        // Assuming time is in "HH:mm:ss" format
+//        let inputFormatter = DateFormatter()
+//        inputFormatter.dateFormat = "HH:mm:ss"
+//        inputFormatter.locale = Locale(identifier: "en_US_POSIX")
+//
+//        if let date = inputFormatter.date(from: timeString) {
+//            let outputFormatter = DateFormatter()
+//            outputFormatter.dateFormat = "hh:mm a"
+//            return outputFormatter.string(from: date)
+//        }
+//        return timeString
+//    }
+//
+//    // MARK: - API Call
+//
+//    @MainActor
+//    private func fetchScheduledInterviews() async {
+//        isLoading = true
+//        errorMessage = nil
+//
+//        defer { isLoading = false }
+//
+//        // Note: Your API endpoint is /api/company/interviews/scheduled/{companyId}
+//        // But it filters by interview_status == "completed"
+//        // You might need to adjust this or create a new endpoint
+//        guard let url = URL(string: "\(apiBase)/api/company/interviews/scheduled/\(companyId)") else {
+//            errorMessage = "Invalid URL"
+//            return
+//        }
+//
+//        print("Fetching scheduled interviews from: \(url.absoluteString)")
+//
+//        do {
+//            let (data, response) = try await URLSession.shared.data(from: url)
+//
+//            if let httpResponse = response as? HTTPURLResponse {
+//                print("Response status: \(httpResponse.statusCode)")
+//
+//                if !(200...299).contains(httpResponse.statusCode) {
+//                    // Try to extract error message from response
+//                    if let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+//                       let message = json["Message"] as? String ?? json["message"] as? String {
+//                        errorMessage = "Server error: \(httpResponse.statusCode) - \(message)"
+//                    } else {
+//                        errorMessage = "Server error: \(httpResponse.statusCode)"
+//                    }
+//                    return
+//                }
+//            }
+//
+//            // Print raw response for debugging
+//            if let responseString = String(data: data, encoding: .utf8) {
+//                print("=== API RESPONSE ===")
+//                print(responseString)
+//                print("=== END RESPONSE ===")
+//            }
+//
+//            // Decode the response
+//            let decoder = JSONDecoder()
+//            let interviewsArray = try decoder.decode([ScheduledInterviewResponse].self, from: data)
+//
+//            // Filter by internship ID if needed
+//            interviews = interviewsArray.filter { $0.ref_id == internshipId }
+//            print("Successfully loaded \(interviews.count) interviews for internship \(internshipId)")
+//
+//        } catch {
+//            print("Fetch error: \(error)")
+//            errorMessage = "Failed to load interviews: \(error.localizedDescription)"
+//        }
+//    }
+//}
+//
+//// MARK: - Preview
+//
+//struct CompanyScheduledInterviews_Previews: PreviewProvider {
+//    static var previews: some View {
+//        CompanyScheduledInterviews(
+//            companyId: 1,
+//            userId: 1,
+//            internshipId: 123,
+//            internshipTitle: "AI Engineer Internship"
+//        )
+//    }
+//}

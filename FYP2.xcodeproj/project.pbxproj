@@ -1,0 +1,810 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		4365B24A2EE84E98007B8480 /* FYP2App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2492EE84E98007B8480 /* FYP2App.swift */; };
+		4365B24C2EE84E98007B8480 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B24B2EE84E98007B8480 /* ContentView.swift */; };
+		4365B24E2EE84E9A007B8480 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4365B24D2EE84E9A007B8480 /* Assets.xcassets */; };
+		4365B2512EE84E9B007B8480 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4365B2502EE84E9B007B8480 /* Preview Assets.xcassets */; };
+		4365B2752EE84F67007B8480 /* AppRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2742EE84F67007B8480 /* AppRoute.swift */; };
+		4365B2762EE84F67007B8480 /* AppRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2742EE84F67007B8480 /* AppRoute.swift */; };
+		4365B2772EE84F67007B8480 /* AppRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2742EE84F67007B8480 /* AppRoute.swift */; };
+		4365B27A2EE84F77007B8480 /* AdminHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2792EE84F76007B8480 /* AdminHome.swift */; };
+		4365B27B2EE84F77007B8480 /* AdminHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2792EE84F76007B8480 /* AdminHome.swift */; };
+		4365B27C2EE84F77007B8480 /* AdminHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2792EE84F76007B8480 /* AdminHome.swift */; };
+		4365B2802EE84F81007B8480 /* Login.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B27E2EE84F81007B8480 /* Login.swift */; };
+		4365B2812EE84F81007B8480 /* Login.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B27E2EE84F81007B8480 /* Login.swift */; };
+		4365B2822EE84F81007B8480 /* Login.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B27E2EE84F81007B8480 /* Login.swift */; };
+		4365B2832EE84F81007B8480 /* SignUp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B27F2EE84F81007B8480 /* SignUp.swift */; };
+		4365B2842EE84F81007B8480 /* SignUp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B27F2EE84F81007B8480 /* SignUp.swift */; };
+		4365B2852EE84F81007B8480 /* SignUp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B27F2EE84F81007B8480 /* SignUp.swift */; };
+		4365B2912EE84F9E007B8480 /* ADHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2872EE84F9E007B8480 /* ADHome.swift */; };
+		4365B2922EE84F9E007B8480 /* ADHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2872EE84F9E007B8480 /* ADHome.swift */; };
+		4365B2932EE84F9E007B8480 /* ADHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2872EE84F9E007B8480 /* ADHome.swift */; };
+		4365B2942EE84F9E007B8480 /* PendingInternshipsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2882EE84F9E007B8480 /* PendingInternshipsView.swift */; };
+		4365B2952EE84F9E007B8480 /* PendingInternshipsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2882EE84F9E007B8480 /* PendingInternshipsView.swift */; };
+		4365B2962EE84F9E007B8480 /* PendingInternshipsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2882EE84F9E007B8480 /* PendingInternshipsView.swift */; };
+		4365B2972EE84F9E007B8480 /* PendingInternshipsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2892EE84F9E007B8480 /* PendingInternshipsViewModel.swift */; };
+		4365B2982EE84F9E007B8480 /* PendingInternshipsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2892EE84F9E007B8480 /* PendingInternshipsViewModel.swift */; };
+		4365B2992EE84F9E007B8480 /* PendingInternshipsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2892EE84F9E007B8480 /* PendingInternshipsViewModel.swift */; };
+		4365B29A2EE84F9E007B8480 /* ADStudentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B28A2EE84F9E007B8480 /* ADStudentsView.swift */; };
+		4365B29B2EE84F9E007B8480 /* ADStudentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B28A2EE84F9E007B8480 /* ADStudentsView.swift */; };
+		4365B29C2EE84F9E007B8480 /* ADStudentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B28A2EE84F9E007B8480 /* ADStudentsView.swift */; };
+		4365B29D2EE84F9E007B8480 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B28B2EE84F9E007B8480 /* Models.swift */; };
+		4365B29E2EE84F9E007B8480 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B28B2EE84F9E007B8480 /* Models.swift */; };
+		4365B29F2EE84F9E007B8480 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B28B2EE84F9E007B8480 /* Models.swift */; };
+		4365B2A02EE84F9E007B8480 /* InternshipDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B28C2EE84F9E007B8480 /* InternshipDetailView.swift */; };
+		4365B2A12EE84F9E007B8480 /* InternshipDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B28C2EE84F9E007B8480 /* InternshipDetailView.swift */; };
+		4365B2A22EE84F9E007B8480 /* InternshipDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B28C2EE84F9E007B8480 /* InternshipDetailView.swift */; };
+		4365B2A32EE84F9E007B8480 /* ADCompanyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B28D2EE84F9E007B8480 /* ADCompanyView.swift */; };
+		4365B2A42EE84F9E007B8480 /* ADCompanyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B28D2EE84F9E007B8480 /* ADCompanyView.swift */; };
+		4365B2A52EE84F9E007B8480 /* ADCompanyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B28D2EE84F9E007B8480 /* ADCompanyView.swift */; };
+		4365B2A62EE84F9E007B8480 /* ApprovedInternshipsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B28E2EE84F9E007B8480 /* ApprovedInternshipsView.swift */; };
+		4365B2A72EE84F9E007B8480 /* ApprovedInternshipsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B28E2EE84F9E007B8480 /* ApprovedInternshipsView.swift */; };
+		4365B2A82EE84F9E007B8480 /* ApprovedInternshipsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B28E2EE84F9E007B8480 /* ApprovedInternshipsView.swift */; };
+		4365B2A92EE84F9E007B8480 /* ApproveRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B28F2EE84F9E007B8480 /* ApproveRequest.swift */; };
+		4365B2AA2EE84F9E007B8480 /* ApproveRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B28F2EE84F9E007B8480 /* ApproveRequest.swift */; };
+		4365B2AB2EE84F9E007B8480 /* ApproveRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B28F2EE84F9E007B8480 /* ApproveRequest.swift */; };
+		4365B2AC2EE84F9E007B8480 /* ADInternshipModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2902EE84F9E007B8480 /* ADInternshipModel.swift */; };
+		4365B2AD2EE84F9E007B8480 /* ADInternshipModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2902EE84F9E007B8480 /* ADInternshipModel.swift */; };
+		4365B2AE2EE84F9E007B8480 /* ADInternshipModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2902EE84F9E007B8480 /* ADInternshipModel.swift */; };
+		4365B2B92EE84FA6007B8480 /* GradeSelectionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B02EE84FA6007B8480 /* GradeSelectionSheet.swift */; };
+		4365B2BA2EE84FA6007B8480 /* GradeSelectionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B02EE84FA6007B8480 /* GradeSelectionSheet.swift */; };
+		4365B2BB2EE84FA6007B8480 /* GradeSelectionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B02EE84FA6007B8480 /* GradeSelectionSheet.swift */; };
+		4365B2BC2EE84FA6007B8480 /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B12EE84FA6007B8480 /* Model.swift */; };
+		4365B2BD2EE84FA6007B8480 /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B12EE84FA6007B8480 /* Model.swift */; };
+		4365B2BE2EE84FA6007B8480 /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B12EE84FA6007B8480 /* Model.swift */; };
+		4365B2BF2EE84FA6007B8480 /* CompanyScheduledInterviews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B22EE84FA6007B8480 /* CompanyScheduledInterviews.swift */; };
+		4365B2C02EE84FA6007B8480 /* CompanyScheduledInterviews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B22EE84FA6007B8480 /* CompanyScheduledInterviews.swift */; };
+		4365B2C12EE84FA6007B8480 /* CompanyScheduledInterviews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B22EE84FA6007B8480 /* CompanyScheduledInterviews.swift */; };
+		4365B2C22EE84FA6007B8480 /* CompanyInternshipPostingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B32EE84FA6007B8480 /* CompanyInternshipPostingView.swift */; };
+		4365B2C32EE84FA6007B8480 /* CompanyInternshipPostingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B32EE84FA6007B8480 /* CompanyInternshipPostingView.swift */; };
+		4365B2C42EE84FA6007B8480 /* CompanyInternshipPostingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B32EE84FA6007B8480 /* CompanyInternshipPostingView.swift */; };
+		4365B2C52EE84FA6007B8480 /* CompanyInternees.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B42EE84FA6007B8480 /* CompanyInternees.swift */; };
+		4365B2C62EE84FA6007B8480 /* CompanyInternees.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B42EE84FA6007B8480 /* CompanyInternees.swift */; };
+		4365B2C72EE84FA6007B8480 /* CompanyInternees.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B42EE84FA6007B8480 /* CompanyInternees.swift */; };
+		4365B2C82EE84FA6007B8480 /* ViewSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B52EE84FA6007B8480 /* ViewSchedule.swift */; };
+		4365B2C92EE84FA6007B8480 /* ViewSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B52EE84FA6007B8480 /* ViewSchedule.swift */; };
+		4365B2CA2EE84FA6007B8480 /* ViewSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B52EE84FA6007B8480 /* ViewSchedule.swift */; };
+		4365B2CB2EE84FA6007B8480 /* CourseSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B62EE84FA6007B8480 /* CourseSelectionView.swift */; };
+		4365B2CC2EE84FA6007B8480 /* CourseSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B62EE84FA6007B8480 /* CourseSelectionView.swift */; };
+		4365B2CD2EE84FA6007B8480 /* CourseSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B62EE84FA6007B8480 /* CourseSelectionView.swift */; };
+		4365B2CE2EE84FA6007B8480 /* CompanyApplicants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B72EE84FA6007B8480 /* CompanyApplicants.swift */; };
+		4365B2CF2EE84FA6007B8480 /* CompanyApplicants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B72EE84FA6007B8480 /* CompanyApplicants.swift */; };
+		4365B2D02EE84FA6007B8480 /* CompanyApplicants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B72EE84FA6007B8480 /* CompanyApplicants.swift */; };
+		4365B2D12EE84FA6007B8480 /* CompanyHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B82EE84FA6007B8480 /* CompanyHome.swift */; };
+		4365B2D22EE84FA6007B8480 /* CompanyHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B82EE84FA6007B8480 /* CompanyHome.swift */; };
+		4365B2D32EE84FA6007B8480 /* CompanyHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2B82EE84FA6007B8480 /* CompanyHome.swift */; };
+		4365B2D82EE84FAC007B8480 /* StudentHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2D52EE84FAC007B8480 /* StudentHome.swift */; };
+		4365B2D92EE84FAC007B8480 /* StudentHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2D52EE84FAC007B8480 /* StudentHome.swift */; };
+		4365B2DA2EE84FAC007B8480 /* StudentHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2D52EE84FAC007B8480 /* StudentHome.swift */; };
+		4365B2DB2EE84FAC007B8480 /* SideMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2D62EE84FAC007B8480 /* SideMenuView.swift */; };
+		4365B2DC2EE84FAC007B8480 /* SideMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2D62EE84FAC007B8480 /* SideMenuView.swift */; };
+		4365B2DD2EE84FAC007B8480 /* SideMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2D62EE84FAC007B8480 /* SideMenuView.swift */; };
+		4365B2DE2EE84FAC007B8480 /* StudentCompanyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2D72EE84FAC007B8480 /* StudentCompanyView.swift */; };
+		4365B2DF2EE84FAC007B8480 /* StudentCompanyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2D72EE84FAC007B8480 /* StudentCompanyView.swift */; };
+		4365B2E02EE84FAC007B8480 /* StudentCompanyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4365B2D72EE84FAC007B8480 /* StudentCompanyView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4365B2572EE84E9B007B8480 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4365B23E2EE84E98007B8480 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4365B2452EE84E98007B8480;
+			remoteInfo = FYP2;
+		};
+		4365B2612EE84E9B007B8480 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4365B23E2EE84E98007B8480 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4365B2452EE84E98007B8480;
+			remoteInfo = FYP2;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		4365B2462EE84E98007B8480 /* FYP2.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FYP2.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4365B2492EE84E98007B8480 /* FYP2App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FYP2App.swift; sourceTree = "<group>"; };
+		4365B24B2EE84E98007B8480 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		4365B24D2EE84E9A007B8480 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4365B2502EE84E9B007B8480 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		4365B2562EE84E9B007B8480 /* FYP2Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FYP2Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4365B2602EE84E9B007B8480 /* FYP2UITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FYP2UITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4365B2742EE84F67007B8480 /* AppRoute.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppRoute.swift; sourceTree = "<group>"; };
+		4365B2792EE84F76007B8480 /* AdminHome.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AdminHome.swift; sourceTree = "<group>"; };
+		4365B27E2EE84F81007B8480 /* Login.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Login.swift; sourceTree = "<group>"; };
+		4365B27F2EE84F81007B8480 /* SignUp.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SignUp.swift; sourceTree = "<group>"; };
+		4365B2872EE84F9E007B8480 /* ADHome.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ADHome.swift; sourceTree = "<group>"; };
+		4365B2882EE84F9E007B8480 /* PendingInternshipsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PendingInternshipsView.swift; sourceTree = "<group>"; };
+		4365B2892EE84F9E007B8480 /* PendingInternshipsViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PendingInternshipsViewModel.swift; sourceTree = "<group>"; };
+		4365B28A2EE84F9E007B8480 /* ADStudentsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ADStudentsView.swift; sourceTree = "<group>"; };
+		4365B28B2EE84F9E007B8480 /* Models.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		4365B28C2EE84F9E007B8480 /* InternshipDetailView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InternshipDetailView.swift; sourceTree = "<group>"; };
+		4365B28D2EE84F9E007B8480 /* ADCompanyView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ADCompanyView.swift; sourceTree = "<group>"; };
+		4365B28E2EE84F9E007B8480 /* ApprovedInternshipsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ApprovedInternshipsView.swift; sourceTree = "<group>"; };
+		4365B28F2EE84F9E007B8480 /* ApproveRequest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ApproveRequest.swift; sourceTree = "<group>"; };
+		4365B2902EE84F9E007B8480 /* ADInternshipModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ADInternshipModel.swift; sourceTree = "<group>"; };
+		4365B2B02EE84FA6007B8480 /* GradeSelectionSheet.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GradeSelectionSheet.swift; sourceTree = "<group>"; };
+		4365B2B12EE84FA6007B8480 /* Model.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Model.swift; sourceTree = "<group>"; };
+		4365B2B22EE84FA6007B8480 /* CompanyScheduledInterviews.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CompanyScheduledInterviews.swift; sourceTree = "<group>"; };
+		4365B2B32EE84FA6007B8480 /* CompanyInternshipPostingView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CompanyInternshipPostingView.swift; sourceTree = "<group>"; };
+		4365B2B42EE84FA6007B8480 /* CompanyInternees.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CompanyInternees.swift; sourceTree = "<group>"; };
+		4365B2B52EE84FA6007B8480 /* ViewSchedule.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ViewSchedule.swift; sourceTree = "<group>"; };
+		4365B2B62EE84FA6007B8480 /* CourseSelectionView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CourseSelectionView.swift; sourceTree = "<group>"; };
+		4365B2B72EE84FA6007B8480 /* CompanyApplicants.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CompanyApplicants.swift; sourceTree = "<group>"; };
+		4365B2B82EE84FA6007B8480 /* CompanyHome.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CompanyHome.swift; sourceTree = "<group>"; };
+		4365B2D52EE84FAC007B8480 /* StudentHome.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StudentHome.swift; sourceTree = "<group>"; };
+		4365B2D62EE84FAC007B8480 /* SideMenuView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SideMenuView.swift; sourceTree = "<group>"; };
+		4365B2D72EE84FAC007B8480 /* StudentCompanyView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StudentCompanyView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4365B2432EE84E98007B8480 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4365B2532EE84E9B007B8480 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4365B25D2EE84E9B007B8480 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4365B23D2EE84E98007B8480 = {
+			isa = PBXGroup;
+			children = (
+				4365B2D42EE84FAC007B8480 /* Student */,
+				4365B2AF2EE84FA6007B8480 /* Company */,
+				4365B2862EE84F9E007B8480 /* AD */,
+				4365B27D2EE84F81007B8480 /* Auth */,
+				4365B2782EE84F76007B8480 /* Admin */,
+				4365B2732EE84F67007B8480 /* AppRoute */,
+				4365B2482EE84E98007B8480 /* FYP2 */,
+				4365B2472EE84E98007B8480 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4365B2472EE84E98007B8480 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4365B2462EE84E98007B8480 /* FYP2.app */,
+				4365B2562EE84E9B007B8480 /* FYP2Tests.xctest */,
+				4365B2602EE84E9B007B8480 /* FYP2UITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		4365B2482EE84E98007B8480 /* FYP2 */ = {
+			isa = PBXGroup;
+			children = (
+				4365B2492EE84E98007B8480 /* FYP2App.swift */,
+				4365B24B2EE84E98007B8480 /* ContentView.swift */,
+				4365B24D2EE84E9A007B8480 /* Assets.xcassets */,
+				4365B24F2EE84E9B007B8480 /* Preview Content */,
+			);
+			path = FYP2;
+			sourceTree = "<group>";
+		};
+		4365B24F2EE84E9B007B8480 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				4365B2502EE84E9B007B8480 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		4365B2732EE84F67007B8480 /* AppRoute */ = {
+			isa = PBXGroup;
+			children = (
+				4365B2742EE84F67007B8480 /* AppRoute.swift */,
+			);
+			path = AppRoute;
+			sourceTree = "<group>";
+		};
+		4365B2782EE84F76007B8480 /* Admin */ = {
+			isa = PBXGroup;
+			children = (
+				4365B2792EE84F76007B8480 /* AdminHome.swift */,
+			);
+			path = Admin;
+			sourceTree = "<group>";
+		};
+		4365B27D2EE84F81007B8480 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				4365B27E2EE84F81007B8480 /* Login.swift */,
+				4365B27F2EE84F81007B8480 /* SignUp.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		4365B2862EE84F9E007B8480 /* AD */ = {
+			isa = PBXGroup;
+			children = (
+				4365B2872EE84F9E007B8480 /* ADHome.swift */,
+				4365B2882EE84F9E007B8480 /* PendingInternshipsView.swift */,
+				4365B2892EE84F9E007B8480 /* PendingInternshipsViewModel.swift */,
+				4365B28A2EE84F9E007B8480 /* ADStudentsView.swift */,
+				4365B28B2EE84F9E007B8480 /* Models.swift */,
+				4365B28C2EE84F9E007B8480 /* InternshipDetailView.swift */,
+				4365B28D2EE84F9E007B8480 /* ADCompanyView.swift */,
+				4365B28E2EE84F9E007B8480 /* ApprovedInternshipsView.swift */,
+				4365B28F2EE84F9E007B8480 /* ApproveRequest.swift */,
+				4365B2902EE84F9E007B8480 /* ADInternshipModel.swift */,
+			);
+			path = AD;
+			sourceTree = "<group>";
+		};
+		4365B2AF2EE84FA6007B8480 /* Company */ = {
+			isa = PBXGroup;
+			children = (
+				4365B2B02EE84FA6007B8480 /* GradeSelectionSheet.swift */,
+				4365B2B12EE84FA6007B8480 /* Model.swift */,
+				4365B2B22EE84FA6007B8480 /* CompanyScheduledInterviews.swift */,
+				4365B2B32EE84FA6007B8480 /* CompanyInternshipPostingView.swift */,
+				4365B2B42EE84FA6007B8480 /* CompanyInternees.swift */,
+				4365B2B52EE84FA6007B8480 /* ViewSchedule.swift */,
+				4365B2B62EE84FA6007B8480 /* CourseSelectionView.swift */,
+				4365B2B72EE84FA6007B8480 /* CompanyApplicants.swift */,
+				4365B2B82EE84FA6007B8480 /* CompanyHome.swift */,
+			);
+			path = Company;
+			sourceTree = "<group>";
+		};
+		4365B2D42EE84FAC007B8480 /* Student */ = {
+			isa = PBXGroup;
+			children = (
+				4365B2D52EE84FAC007B8480 /* StudentHome.swift */,
+				4365B2D62EE84FAC007B8480 /* SideMenuView.swift */,
+				4365B2D72EE84FAC007B8480 /* StudentCompanyView.swift */,
+			);
+			path = Student;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4365B2452EE84E98007B8480 /* FYP2 */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4365B26A2EE84E9B007B8480 /* Build configuration list for PBXNativeTarget "FYP2" */;
+			buildPhases = (
+				4365B2422EE84E98007B8480 /* Sources */,
+				4365B2432EE84E98007B8480 /* Frameworks */,
+				4365B2442EE84E98007B8480 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FYP2;
+			productName = FYP2;
+			productReference = 4365B2462EE84E98007B8480 /* FYP2.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4365B2552EE84E9B007B8480 /* FYP2Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4365B26D2EE84E9B007B8480 /* Build configuration list for PBXNativeTarget "FYP2Tests" */;
+			buildPhases = (
+				4365B2522EE84E9B007B8480 /* Sources */,
+				4365B2532EE84E9B007B8480 /* Frameworks */,
+				4365B2542EE84E9B007B8480 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4365B2582EE84E9B007B8480 /* PBXTargetDependency */,
+			);
+			name = FYP2Tests;
+			productName = FYP2Tests;
+			productReference = 4365B2562EE84E9B007B8480 /* FYP2Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		4365B25F2EE84E9B007B8480 /* FYP2UITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4365B2702EE84E9B007B8480 /* Build configuration list for PBXNativeTarget "FYP2UITests" */;
+			buildPhases = (
+				4365B25C2EE84E9B007B8480 /* Sources */,
+				4365B25D2EE84E9B007B8480 /* Frameworks */,
+				4365B25E2EE84E9B007B8480 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4365B2622EE84E9B007B8480 /* PBXTargetDependency */,
+			);
+			name = FYP2UITests;
+			productName = FYP2UITests;
+			productReference = 4365B2602EE84E9B007B8480 /* FYP2UITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4365B23E2EE84E98007B8480 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1420;
+				LastUpgradeCheck = 1420;
+				TargetAttributes = {
+					4365B2452EE84E98007B8480 = {
+						CreatedOnToolsVersion = 14.2;
+					};
+					4365B2552EE84E9B007B8480 = {
+						CreatedOnToolsVersion = 14.2;
+						TestTargetID = 4365B2452EE84E98007B8480;
+					};
+					4365B25F2EE84E9B007B8480 = {
+						CreatedOnToolsVersion = 14.2;
+						TestTargetID = 4365B2452EE84E98007B8480;
+					};
+				};
+			};
+			buildConfigurationList = 4365B2412EE84E98007B8480 /* Build configuration list for PBXProject "FYP2" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 4365B23D2EE84E98007B8480;
+			productRefGroup = 4365B2472EE84E98007B8480 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4365B2452EE84E98007B8480 /* FYP2 */,
+				4365B2552EE84E9B007B8480 /* FYP2Tests */,
+				4365B25F2EE84E9B007B8480 /* FYP2UITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4365B2442EE84E98007B8480 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4365B2512EE84E9B007B8480 /* Preview Assets.xcassets in Resources */,
+				4365B24E2EE84E9A007B8480 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4365B2542EE84E9B007B8480 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4365B25E2EE84E9B007B8480 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4365B2422EE84E98007B8480 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4365B2DE2EE84FAC007B8480 /* StudentCompanyView.swift in Sources */,
+				4365B29D2EE84F9E007B8480 /* Models.swift in Sources */,
+				4365B2972EE84F9E007B8480 /* PendingInternshipsViewModel.swift in Sources */,
+				4365B27A2EE84F77007B8480 /* AdminHome.swift in Sources */,
+				4365B2832EE84F81007B8480 /* SignUp.swift in Sources */,
+				4365B2802EE84F81007B8480 /* Login.swift in Sources */,
+				4365B2A92EE84F9E007B8480 /* ApproveRequest.swift in Sources */,
+				4365B2912EE84F9E007B8480 /* ADHome.swift in Sources */,
+				4365B24C2EE84E98007B8480 /* ContentView.swift in Sources */,
+				4365B2CE2EE84FA6007B8480 /* CompanyApplicants.swift in Sources */,
+				4365B24A2EE84E98007B8480 /* FYP2App.swift in Sources */,
+				4365B2BC2EE84FA6007B8480 /* Model.swift in Sources */,
+				4365B29A2EE84F9E007B8480 /* ADStudentsView.swift in Sources */,
+				4365B2D82EE84FAC007B8480 /* StudentHome.swift in Sources */,
+				4365B2C22EE84FA6007B8480 /* CompanyInternshipPostingView.swift in Sources */,
+				4365B2CB2EE84FA6007B8480 /* CourseSelectionView.swift in Sources */,
+				4365B2DB2EE84FAC007B8480 /* SideMenuView.swift in Sources */,
+				4365B2942EE84F9E007B8480 /* PendingInternshipsView.swift in Sources */,
+				4365B2752EE84F67007B8480 /* AppRoute.swift in Sources */,
+				4365B2AC2EE84F9E007B8480 /* ADInternshipModel.swift in Sources */,
+				4365B2A02EE84F9E007B8480 /* InternshipDetailView.swift in Sources */,
+				4365B2D12EE84FA6007B8480 /* CompanyHome.swift in Sources */,
+				4365B2B92EE84FA6007B8480 /* GradeSelectionSheet.swift in Sources */,
+				4365B2A32EE84F9E007B8480 /* ADCompanyView.swift in Sources */,
+				4365B2A62EE84F9E007B8480 /* ApprovedInternshipsView.swift in Sources */,
+				4365B2C82EE84FA6007B8480 /* ViewSchedule.swift in Sources */,
+				4365B2C52EE84FA6007B8480 /* CompanyInternees.swift in Sources */,
+				4365B2BF2EE84FA6007B8480 /* CompanyScheduledInterviews.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4365B2522EE84E9B007B8480 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4365B2C92EE84FA6007B8480 /* ViewSchedule.swift in Sources */,
+				4365B29B2EE84F9E007B8480 /* ADStudentsView.swift in Sources */,
+				4365B2C62EE84FA6007B8480 /* CompanyInternees.swift in Sources */,
+				4365B27B2EE84F77007B8480 /* AdminHome.swift in Sources */,
+				4365B2AA2EE84F9E007B8480 /* ApproveRequest.swift in Sources */,
+				4365B2DF2EE84FAC007B8480 /* StudentCompanyView.swift in Sources */,
+				4365B2762EE84F67007B8480 /* AppRoute.swift in Sources */,
+				4365B2CF2EE84FA6007B8480 /* CompanyApplicants.swift in Sources */,
+				4365B2812EE84F81007B8480 /* Login.swift in Sources */,
+				4365B2BA2EE84FA6007B8480 /* GradeSelectionSheet.swift in Sources */,
+				4365B2982EE84F9E007B8480 /* PendingInternshipsViewModel.swift in Sources */,
+				4365B2842EE84F81007B8480 /* SignUp.swift in Sources */,
+				4365B2AD2EE84F9E007B8480 /* ADInternshipModel.swift in Sources */,
+				4365B2BD2EE84FA6007B8480 /* Model.swift in Sources */,
+				4365B2A12EE84F9E007B8480 /* InternshipDetailView.swift in Sources */,
+				4365B2C02EE84FA6007B8480 /* CompanyScheduledInterviews.swift in Sources */,
+				4365B2DC2EE84FAC007B8480 /* SideMenuView.swift in Sources */,
+				4365B2952EE84F9E007B8480 /* PendingInternshipsView.swift in Sources */,
+				4365B2A42EE84F9E007B8480 /* ADCompanyView.swift in Sources */,
+				4365B2A72EE84F9E007B8480 /* ApprovedInternshipsView.swift in Sources */,
+				4365B2CC2EE84FA6007B8480 /* CourseSelectionView.swift in Sources */,
+				4365B2D22EE84FA6007B8480 /* CompanyHome.swift in Sources */,
+				4365B2C32EE84FA6007B8480 /* CompanyInternshipPostingView.swift in Sources */,
+				4365B2922EE84F9E007B8480 /* ADHome.swift in Sources */,
+				4365B2D92EE84FAC007B8480 /* StudentHome.swift in Sources */,
+				4365B29E2EE84F9E007B8480 /* Models.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4365B25C2EE84E9B007B8480 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4365B2E02EE84FAC007B8480 /* StudentCompanyView.swift in Sources */,
+				4365B29F2EE84F9E007B8480 /* Models.swift in Sources */,
+				4365B2992EE84F9E007B8480 /* PendingInternshipsViewModel.swift in Sources */,
+				4365B27C2EE84F77007B8480 /* AdminHome.swift in Sources */,
+				4365B2852EE84F81007B8480 /* SignUp.swift in Sources */,
+				4365B2822EE84F81007B8480 /* Login.swift in Sources */,
+				4365B2AB2EE84F9E007B8480 /* ApproveRequest.swift in Sources */,
+				4365B2932EE84F9E007B8480 /* ADHome.swift in Sources */,
+				4365B2D02EE84FA6007B8480 /* CompanyApplicants.swift in Sources */,
+				4365B2BE2EE84FA6007B8480 /* Model.swift in Sources */,
+				4365B29C2EE84F9E007B8480 /* ADStudentsView.swift in Sources */,
+				4365B2DA2EE84FAC007B8480 /* StudentHome.swift in Sources */,
+				4365B2C42EE84FA6007B8480 /* CompanyInternshipPostingView.swift in Sources */,
+				4365B2CD2EE84FA6007B8480 /* CourseSelectionView.swift in Sources */,
+				4365B2DD2EE84FAC007B8480 /* SideMenuView.swift in Sources */,
+				4365B2962EE84F9E007B8480 /* PendingInternshipsView.swift in Sources */,
+				4365B2772EE84F67007B8480 /* AppRoute.swift in Sources */,
+				4365B2AE2EE84F9E007B8480 /* ADInternshipModel.swift in Sources */,
+				4365B2A22EE84F9E007B8480 /* InternshipDetailView.swift in Sources */,
+				4365B2D32EE84FA6007B8480 /* CompanyHome.swift in Sources */,
+				4365B2BB2EE84FA6007B8480 /* GradeSelectionSheet.swift in Sources */,
+				4365B2A52EE84F9E007B8480 /* ADCompanyView.swift in Sources */,
+				4365B2A82EE84F9E007B8480 /* ApprovedInternshipsView.swift in Sources */,
+				4365B2CA2EE84FA6007B8480 /* ViewSchedule.swift in Sources */,
+				4365B2C72EE84FA6007B8480 /* CompanyInternees.swift in Sources */,
+				4365B2C12EE84FA6007B8480 /* CompanyScheduledInterviews.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4365B2582EE84E9B007B8480 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4365B2452EE84E98007B8480 /* FYP2 */;
+			targetProxy = 4365B2572EE84E9B007B8480 /* PBXContainerItemProxy */;
+		};
+		4365B2622EE84E9B007B8480 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4365B2452EE84E98007B8480 /* FYP2 */;
+			targetProxy = 4365B2612EE84E9B007B8480 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		4365B2682EE84E9B007B8480 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		4365B2692EE84E9B007B8480 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		4365B26B2EE84E9B007B8480 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"FYP2/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.demo.FYP2;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4365B26C2EE84E9B007B8480 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"FYP2/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.demo.FYP2;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		4365B26E2EE84E9B007B8480 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.demo.FYP2Tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FYP2.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FYP2";
+			};
+			name = Debug;
+		};
+		4365B26F2EE84E9B007B8480 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.demo.FYP2Tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FYP2.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FYP2";
+			};
+			name = Release;
+		};
+		4365B2712EE84E9B007B8480 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.demo.FYP2UITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FYP2;
+			};
+			name = Debug;
+		};
+		4365B2722EE84E9B007B8480 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.demo.FYP2UITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FYP2;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4365B2412EE84E98007B8480 /* Build configuration list for PBXProject "FYP2" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4365B2682EE84E9B007B8480 /* Debug */,
+				4365B2692EE84E9B007B8480 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4365B26A2EE84E9B007B8480 /* Build configuration list for PBXNativeTarget "FYP2" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4365B26B2EE84E9B007B8480 /* Debug */,
+				4365B26C2EE84E9B007B8480 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4365B26D2EE84E9B007B8480 /* Build configuration list for PBXNativeTarget "FYP2Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4365B26E2EE84E9B007B8480 /* Debug */,
+				4365B26F2EE84E9B007B8480 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4365B2702EE84E9B007B8480 /* Build configuration list for PBXNativeTarget "FYP2UITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4365B2712EE84E9B007B8480 /* Debug */,
+				4365B2722EE84E9B007B8480 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4365B23E2EE84E98007B8480 /* Project object */;
+}
